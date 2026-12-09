@@ -1,0 +1,42 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+
+# Operating system
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Trained model artifacts
+*.pkl
+*.joblib
+*.cbm
+
+# Original datasets provided by Spotter
+data/train-test.csv
+data/validation.csv
+data/validation-predictions-template.csv
+data/december-chart-inputs.csv
+
+# Original assessment documents provided by Spotter
+docs/assessment-instructions.md
+docs/freight-rate-ml-assessment-1-.pdf
