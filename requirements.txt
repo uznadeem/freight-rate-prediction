@@ -3,5 +3,6 @@ numpy>=1.26,<3
 pandas>=2.0,<3
 seaborn
 scikit-learn
+catboost==1.2.10
 ipykernel
 pytest

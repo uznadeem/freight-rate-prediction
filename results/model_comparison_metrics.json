@@ -1,0 +1,844 @@
+{
+  "primary_metric": "mae",
+  "metric_units": "Totals in USD; MAPE in percent",
+  "seed": 42,
+  "versions": {
+    "scikit_learn": "1.9.1",
+    "catboost": "1.2.10",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3"
+  },
+  "splits": {
+    "training": {
+      "n": 28806,
+      "first_date": "2025-01-01",
+      "last_date": "2025-06-30"
+    },
+    "development_validation": {
+      "n": 9671,
+      "first_date": "2025-07-01",
+      "last_date": "2025-08-31"
+    },
+    "reserved_internal_test": {
+      "n": 9523,
+      "first_date": "2025-09-01",
+      "last_date": "2025-10-31"
+    }
+  },
+  "configurations": {
+    "random_forest": {
+      "n_estimators": 80,
+      "max_depth": 16,
+      "min_samples_leaf": 5,
+      "random_state": 42,
+      "n_jobs": 2
+    },
+    "hist_gradient_boosting": {
+      "loss": "absolute_error",
+      "max_iter": 150,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 31,
+      "max_bins": 255,
+      "early_stopping": false,
+      "random_state": 42
+    },
+    "catboost": {
+      "loss_function": "MAE",
+      "iterations": 250,
+      "depth": 6,
+      "learning_rate": 0.08,
+      "random_seed": 42,
+      "thread_count": 2,
+      "verbose": false,
+      "allow_writing_files": false
+    }
+  },
+  "configuration_notes": {
+    "random_forest": "Bounded-depth bagged trees with at least five loads per leaf. Sparse one-hot encoding capped at 64 levels per field; rare levels pooled, unknowns use the pool when present.",
+    "hist_gradient_boosting": "Absolute-error boosting with fixed rounds and 31 leaves. At most 128 unordered levels per field fit within 255 bins. Unknown codes are missing.",
+    "catboost": "Native categorical statistics learned on training only. Fixed depth-six trees and MAE loss limit complexity and align with development scoring.",
+    "extended": "market_index availability at quote time is unverified. December lacks the index and coordinates."
+  },
+  "baselines": {
+    "median_rate_per_mile": {
+      "overall": {
+        "n": 9671,
+        "mae": 249.0120064390102,
+        "rmse": 674.7181174548526,
+        "mape_pct": 11.163395245139093,
+        "r2": 0.7951129480092586
+      },
+      "seen_route": {
+        "n": 9619,
+        "mae": 249.42448490553303,
+        "rmse": 676.322012384383,
+        "mape_pct": 11.173911515774584,
+        "r2": 0.7940846172765383
+      },
+      "unseen_route": {
+        "n": 52,
+        "mae": 172.71142241049367,
+        "rmse": 233.2484150492291,
+        "mape_pct": 9.218087413547114,
+        "r2": 0.9766167479988255
+      },
+      "unseen_city": {
+        "n": 0,
+        "mae": null,
+        "rmse": null,
+        "mape_pct": null,
+        "r2": null
+      }
+    },
+    "linear_regression": {
+      "overall": {
+        "n": 9671,
+        "mae": 261.75349701267083,
+        "rmse": 654.559381217617,
+        "mape_pct": 16.68498239941809,
+        "r2": 0.8071729873787554
+      },
+      "seen_route": {
+        "n": 9619,
+        "mae": 262.0298517897987,
+        "rmse": 656.0874137612047,
+        "mape_pct": 16.666068255970323,
+        "r2": 0.8062216923004921
+      },
+      "unseen_route": {
+        "n": 52,
+        "mae": 210.63317775895212,
+        "rmse": 240.8006859937209,
+        "mape_pct": 20.183735203727306,
+        "r2": 0.9750779968258418
+      },
+      "unseen_city": {
+        "n": 0,
+        "mae": null,
+        "rmse": null,
+        "mape_pct": null,
+        "r2": null
+      }
+    }
+  },
+  "primary_ranked_by_mae": [
+    {
+      "model": "catboost",
+      "feature_set": "extended",
+      "target": "posted_rate",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "market_index"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 17.9861,
+      "predict_seconds": 0.1254,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 140.34328200774664,
+          "rmse": 623.8630027949513,
+          "mape_pct": 6.291754222038433,
+          "r2": 0.8248346374590482
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 140.6033814316568,
+          "rmse": 625.4765912990306,
+          "mape_pct": 6.302916919250245,
+          "r2": 0.8238819503641224
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 92.22989049636165,
+          "rmse": 127.66602016729209,
+          "mape_pct": 4.226869905107488,
+          "r2": 0.9929948385771351
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": 108.66872443126357,
+          "percent": 43.63995374571606
+        },
+        "linear_regression": {
+          "usd": 121.4102150049242,
+          "percent": 46.38341660781977
+        }
+      }
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "feature_set": "extended",
+      "target": "posted_rate",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "market_index"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 8.9988,
+      "predict_seconds": 0.7175,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 144.9304721204908,
+          "rmse": 624.6264178857473,
+          "mape_pct": 6.513748796016772,
+          "r2": 0.8244056788612288
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 145.24652282498965,
+          "rmse": 626.2540641642937,
+          "mape_pct": 6.526121215681085,
+          "r2": 0.8234438457018145
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 86.46716968636179,
+          "rmse": 116.35715582990765,
+          "mape_pct": 4.225089089266203,
+          "r2": 0.9941809283927973
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": 104.0815343185194,
+          "percent": 41.7977975467668
+        },
+        "linear_regression": {
+          "usd": 116.82302489218003,
+          "percent": 44.6309318597279
+        }
+      }
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "feature_set": "core",
+      "target": "posted_rate",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 24.8801,
+      "predict_seconds": 1.0119,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 177.06614587104062,
+          "rmse": 630.8031612949424,
+          "mape_pct": 7.945324230144178,
+          "r2": 0.8209157089144382
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 177.43526635339398,
+          "rmse": 632.4158601443114,
+          "mape_pct": 7.960078347438686,
+          "r2": 0.8199524351877365
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 108.78595510648694,
+          "rmse": 145.15960363228317,
+          "mape_pct": 5.216096263684992,
+          "r2": 0.9909435278757059
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": 71.94586056796959,
+          "percent": 28.892526748741766
+        },
+        "linear_regression": {
+          "usd": 84.68735114163022,
+          "percent": 32.35385662776101
+        }
+      }
+    },
+    {
+      "model": "catboost",
+      "feature_set": "core",
+      "target": "posted_rate",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 17.3597,
+      "predict_seconds": 0.1832,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 184.7587624707285,
+          "rmse": 633.9079485880977,
+          "mape_pct": 8.146796035470478,
+          "r2": 0.8191484794012769
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 185.0633163108643,
+          "rmse": 635.4822536492695,
+          "mape_pct": 8.16028393711559,
+          "r2": 0.8182022097641213
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 128.4221588502266,
+          "rmse": 179.36651164032804,
+          "mape_pct": 5.651793613848747,
+          "r2": 0.9861722910016901
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": 64.25324396828171,
+          "percent": 25.803271451498897
+        },
+        "linear_regression": {
+          "usd": 76.99473454194234,
+          "percent": 29.41497837494611
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "feature_set": "extended",
+      "target": "posted_rate",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "market_index"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 206.4516,
+      "predict_seconds": 0.3935,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 288.7181392206819,
+          "rmse": 718.3257745592921,
+          "mape_pct": 11.752538854681886,
+          "r2": 0.7677730226690193
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 289.1684859888889,
+          "rmse": 719.8810588568566,
+          "mape_pct": 11.765987017981896,
+          "r2": 0.7667061772473805
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 205.4126476171445,
+          "rmse": 319.7235380960576,
+          "mape_pct": 9.264887262705134,
+          "r2": 0.9560643831784745
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": -39.7061327816717,
+          "percent": -15.945469196240065
+        },
+        "linear_regression": {
+          "usd": -26.96464220801107,
+          "percent": -10.301540386566748
+        }
+      }
+    },
+    {
+      "model": "random_forest",
+      "feature_set": "core",
+      "target": "posted_rate",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 206.0818,
+      "predict_seconds": 0.6231,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 324.9649872799548,
+          "rmse": 733.727333266455,
+          "mape_pct": 13.639727370985627,
+          "r2": 0.7577079492752756
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 325.44407048882243,
+          "rmse": 735.2040640309373,
+          "mape_pct": 13.659914207282714,
+          "r2": 0.7566689421947198
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 236.34380677807712,
+          "rmse": 370.26007210761145,
+          "mape_pct": 9.905550864414971,
+          "r2": 0.9410774857459577
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": -75.9529808409446,
+          "percent": -30.50173440514305
+        },
+        "linear_regression": {
+          "usd": -63.21149026728398,
+          "percent": -24.14924384533593
+        }
+      }
+    }
+  ],
+  "rate_per_mile_target_runs": [
+    {
+      "model": "hist_gradient_boosting",
+      "feature_set": "core",
+      "target": "rate_per_mile",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 9.1404,
+      "predict_seconds": 0.5121,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 187.2800018881611,
+          "rmse": 635.9827567633564,
+          "mape_pct": 8.01734587312254,
+          "r2": 0.8179626722507979
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 187.54288724176863,
+          "rmse": 637.5218027692445,
+          "mape_pct": 8.031489551297982,
+          "r2": 0.8170333949626687
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 138.65126695834257,
+          "rmse": 204.7317007342472,
+          "mape_pct": 5.401037404476909,
+          "r2": 0.9819848577480905
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": 61.7320045508491,
+          "percent": 24.79077432194778
+        },
+        "linear_regression": {
+          "usd": 74.47349512450972,
+          "percent": 28.451767015324595
+        }
+      }
+    },
+    {
+      "model": "catboost",
+      "feature_set": "extended",
+      "target": "rate_per_mile",
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "market_index"
+      ],
+      "n_train": 28806,
+      "fit_seconds": 17.9534,
+      "predict_seconds": 0.1292,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "metrics": {
+        "overall": {
+          "n": 9671,
+          "mae": 149.2581074263377,
+          "rmse": 626.5957757316586,
+          "mape_pct": 6.3993120822853955,
+          "r2": 0.8232966857549294
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 149.522741732486,
+          "rmse": 628.1906224264136,
+          "mape_pct": 6.412637914697601,
+          "r2": 0.822350232284852
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 100.3058499101754,
+          "rmse": 149.80067348262887,
+          "mape_pct": 3.934289352035235,
+          "r2": 0.9903551597396821
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      },
+      "mae_improvement": {
+        "median_rate_per_mile": {
+          "usd": 99.75389901267252,
+          "percent": 40.05987520007593
+        },
+        "linear_regression": {
+          "usd": 112.49538958633315,
+          "percent": 42.977607126634695
+        }
+      }
+    }
+  ],
+  "best_primary": {
+    "model": "catboost",
+    "feature_set": "extended",
+    "target": "posted_rate"
+  },
+  "best_after_target_comparison": {
+    "core": {
+      "model": "hist_gradient_boosting",
+      "feature_set": "core",
+      "target": "posted_rate"
+    },
+    "extended": {
+      "model": "catboost",
+      "feature_set": "extended",
+      "target": "posted_rate"
+    }
+  },
+  "best_overall": {
+    "model": "catboost",
+    "feature_set": "extended",
+    "target": "posted_rate"
+  },
+  "city_stress": {
+    "selection": "Four names drawn from sorted January\u2013June endpoint cities with default_rng(seed).",
+    "held_out_cities": [
+      "Bakersfield",
+      "Indianapolis",
+      "Montgomery",
+      "Phoenix"
+    ],
+    "n_train": 24499,
+    "n_validation": 1465,
+    "held_out_training_loads": 4307,
+    "held_out_cities_present_in_training": false,
+    "runs": [
+      {
+        "model": "median_rate_per_mile",
+        "feature_set": "distance_only",
+        "target": "rate_per_mile",
+        "features": [
+          "distance"
+        ],
+        "n_train": 24499,
+        "fit_seconds": 0.0067,
+        "predict_seconds": 0.0045,
+        "raw_nonfinite_count": 0,
+        "raw_nonpositive_count": 0,
+        "metrics": {
+          "overall": {
+            "n": 1465,
+            "mae": 349.1375318058139,
+            "rmse": 915.8531584792776,
+            "mape_pct": 12.088919955513235,
+            "r2": 0.7346335987738053
+          },
+          "seen_route": {
+            "n": 0,
+            "mae": null,
+            "rmse": null,
+            "mape_pct": null,
+            "r2": null
+          },
+          "unseen_route": {
+            "n": 1465,
+            "mae": 349.1375318058139,
+            "rmse": 915.8531584792776,
+            "mape_pct": 12.088919955513235,
+            "r2": 0.7346335987738053
+          },
+          "unseen_city": {
+            "n": 1465,
+            "mae": 349.1375318058139,
+            "rmse": 915.8531584792776,
+            "mape_pct": 12.088919955513235,
+            "r2": 0.7346335987738053
+          }
+        }
+      },
+      {
+        "model": "hist_gradient_boosting",
+        "feature_set": "core",
+        "target": "posted_rate",
+        "features": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "route",
+          "day_of_week",
+          "day_of_month",
+          "month",
+          "day_of_year",
+          "is_weekend"
+        ],
+        "n_train": 24499,
+        "fit_seconds": 7.5892,
+        "predict_seconds": 0.1255,
+        "raw_nonfinite_count": 0,
+        "raw_nonpositive_count": 0,
+        "metrics": {
+          "overall": {
+            "n": 1465,
+            "mae": 218.65455521424016,
+            "rmse": 859.5682881080562,
+            "mape_pct": 7.809381225665857,
+            "r2": 0.7662481755091125
+          },
+          "seen_route": {
+            "n": 0,
+            "mae": null,
+            "rmse": null,
+            "mape_pct": null,
+            "r2": null
+          },
+          "unseen_route": {
+            "n": 1465,
+            "mae": 218.65455521424016,
+            "rmse": 859.5682881080562,
+            "mape_pct": 7.809381225665857,
+            "r2": 0.7662481755091125
+          },
+          "unseen_city": {
+            "n": 1465,
+            "mae": 218.65455521424016,
+            "rmse": 859.5682881080562,
+            "mape_pct": 7.809381225665857,
+            "r2": 0.7662481755091125
+          }
+        }
+      },
+      {
+        "model": "catboost",
+        "feature_set": "extended",
+        "target": "posted_rate",
+        "features": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "route",
+          "day_of_week",
+          "day_of_month",
+          "month",
+          "day_of_year",
+          "is_weekend",
+          "pickup_lat",
+          "pickup_lon",
+          "delivery_lat",
+          "delivery_lon",
+          "market_index"
+        ],
+        "n_train": 24499,
+        "fit_seconds": 15.6977,
+        "predict_seconds": 0.058,
+        "raw_nonfinite_count": 0,
+        "raw_nonpositive_count": 0,
+        "metrics": {
+          "overall": {
+            "n": 1465,
+            "mae": 180.5173467352336,
+            "rmse": 853.3829582770915,
+            "mape_pct": 6.546984613967916,
+            "r2": 0.7696001608089597
+          },
+          "seen_route": {
+            "n": 0,
+            "mae": null,
+            "rmse": null,
+            "mape_pct": null,
+            "r2": null
+          },
+          "unseen_route": {
+            "n": 1465,
+            "mae": 180.5173467352336,
+            "rmse": 853.3829582770915,
+            "mape_pct": 6.546984613967916,
+            "r2": 0.7696001608089597
+          },
+          "unseen_city": {
+            "n": 1465,
+            "mae": 180.5173467352336,
+            "rmse": 853.3829582770915,
+            "mape_pct": 6.546984613967916,
+            "r2": 0.7696001608089597
+          }
+        }
+      }
+    ]
+  },
+  "execution_seconds": 537.4633
+}
