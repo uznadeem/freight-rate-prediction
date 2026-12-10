@@ -1,0 +1,121 @@
+{
+  "primary_metric": "mae",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1"
+  },
+  "splits": {
+    "training": {
+      "n": 28806,
+      "first_date": "2025-01-01",
+      "last_date": "2025-06-30"
+    },
+    "development_validation": {
+      "n": 9671,
+      "first_date": "2025-07-01",
+      "last_date": "2025-08-31"
+    },
+    "reserved_internal_test": {
+      "n": 9523,
+      "first_date": "2025-09-01",
+      "last_date": "2025-10-31"
+    }
+  },
+  "models": {
+    "median_rate_per_mile": {
+      "features": [
+        "distance"
+      ],
+      "training_median_usd_per_mile": 2.1369316003609686,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "development_validation": {
+        "overall": {
+          "n": 9671,
+          "mae": 249.0120064390102,
+          "rmse": 674.7181174548526,
+          "mape_pct": 11.163395245139093,
+          "r2": 0.7951129480092586
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 249.42448490553303,
+          "rmse": 676.322012384383,
+          "mape_pct": 11.173911515774584,
+          "r2": 0.7940846172765383
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 172.71142241049367,
+          "rmse": 233.2484150492291,
+          "mape_pct": 9.218087413547114,
+          "r2": 0.9766167479988255
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      }
+    },
+    "linear_regression": {
+      "features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "route",
+        "day_of_week",
+        "day_of_month",
+        "month",
+        "day_of_year",
+        "is_weekend"
+      ],
+      "one_hot_columns": [
+        "pickup",
+        "delivery",
+        "equipment",
+        "route"
+      ],
+      "training_weight_median_lb": 31468.0,
+      "nonpositive_replacement_usd": 0.01,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "development_validation": {
+        "overall": {
+          "n": 9671,
+          "mae": 261.75349701267083,
+          "rmse": 654.559381217617,
+          "mape_pct": 16.68498239941809,
+          "r2": 0.8071729873787554
+        },
+        "seen_route": {
+          "n": 9619,
+          "mae": 262.0298517897987,
+          "rmse": 656.0874137612047,
+          "mape_pct": 16.666068255970323,
+          "r2": 0.8062216923004921
+        },
+        "unseen_route": {
+          "n": 52,
+          "mae": 210.63317775895212,
+          "rmse": 240.8006859937209,
+          "mape_pct": 20.183735203727306,
+          "r2": 0.9750779968258418
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        }
+      }
+    }
+  },
+  "execution_seconds": 1.7466
+}
