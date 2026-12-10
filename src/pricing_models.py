@@ -31,19 +31,25 @@ def positive_measurement(values, name):
     return values
 
 
-def pricing_terms(clean, extended, expanded):
+def pricing_terms(clean, extended, expanded, *, coordinates=None, market=None, market_squared=True):
     """Named numerical columns; city interactions are added separately as sparse blocks."""
+    coordinates = extended if coordinates is None else coordinates
+    market = extended if market is None else market
     d = positive_measurement(clean.distance, "distance") / 1000
     w = clean.weight / 40000
     weekend = clean.date.dt.dayofweek.ge(5).astype(float)
     terms = {"d": d, "d^2": d**2, "sqrt(d)": np.sqrt(d), "w": w, "d*w": d*w}
-    if extended:
+    if market:
         m = clean.market_index
-        terms.update({"m": m, "d*m": d*m, "w*m": w*m, "d*w*m": d*w*m,
-                      "m^2": m**2, "d*m^2": d*m**2})
+        terms.update({"m": m, "d*m": d*m, "w*m": w*m, "d*w*m": d*w*m})
+        if market_squared:
+            terms.update({"m^2": m**2, "d*m^2": d*m**2})
+    if coordinates:
         for field in COORDS:
             c = clean[field] / 100
-            terms.update({field+"/100": c, "d*"+field+"/100": d*c, "d*m*"+field+"/100": d*m*c})
+            terms.update({field+"/100": c, "d*"+field+"/100": d*c})
+            if market:
+                terms["d*m*"+field+"/100"] = d*m*c
             if expanded:
                 terms["d*m^2*"+field+"/100"] = d*m**2*c
     for label in EQUIPMENT:
@@ -51,7 +57,7 @@ def pricing_terms(clean, extended, expanded):
         terms[label] = indicator
         terms[label+"*d"] = indicator*d
         terms[label+"*d*w"] = indicator*d*w
-        if extended:
+        if market:
             terms[label+"*d*m"] = indicator*d*m
     terms.update({"weekend": weekend, "d*weekend": d*weekend})
     if expanded:
@@ -61,17 +67,27 @@ def pricing_terms(clean, extended, expanded):
 
 
 class StructuredPricing:
-    """Sparse Huber regression fitted on total price in thousands of dollars."""
+    """Sparse Huber regression fitted on price in thousands of dollars."""
 
-    def __init__(self, schema="extended", spec="scaled"):
+    def __init__(self, schema="extended", spec="scaled", *, params=None, normalized=False):
         if schema not in ("core", "extended") or spec not in SPECS or (schema == "core" and spec == "expanded"):
             raise ValueError("Unsupported structured pricing specification.")
+        if normalized and schema != "extended":
+            raise ValueError("Market normalization requires the extended schema.")
         self.schema, self.spec = schema, spec
+        self.params = {**SPECS[spec], **(params or {})}
+        self.normalized = normalized
         self.inputs = CORE_INPUTS + (EXTENDED_INPUTS if schema == "extended" else [])
 
+    def _numeric_terms(self, clean):
+        return pricing_terms(clean, self.schema == "extended", self.spec == "expanded")
+
+    def _categorical_inputs(self, clean):
+        return clean[["pickup", "delivery"]]
+
     def _design(self, clean):
-        terms = pricing_terms(clean, self.schema == "extended", self.spec == "expanded")
-        indicators = self.encoder_.transform(clean[["pickup", "delivery"]])
+        terms = self._numeric_terms(clean)
+        indicators = self.encoder_.transform(self._categorical_inputs(clean))
         city_names = self.encoder_.get_feature_names_out().tolist()
         d = terms["d"].to_numpy()[:, None]
         blocks = [sparse.csr_matrix(terms), indicators.multiply(d)]
@@ -81,37 +97,52 @@ class StructuredPricing:
             names.extend("d*m*"+name for name in city_names)
         return sparse.hstack(blocks, format="csr"), names
 
-    def fit(self, training):
+    def _fit_design(self, training):
         inputs = training[self.inputs]
         self.cleaner_ = FreightPreprocessor().fit(inputs)
         clean = self.cleaner_.transform(inputs)
-        self.encoder_ = OneHotEncoder(handle_unknown="ignore").fit(clean[["pickup", "delivery"]])
+        self.encoder_ = OneHotEncoder(handle_unknown="ignore").fit(self._categorical_inputs(clean))
         matrix, self.feature_names_ = self._design(clean)
         self.scaler_ = None
         if self.spec != "original":
             self.scaler_ = StandardScaler(with_mean=False).fit(matrix)
             matrix = self.scaler_.transform(matrix)
-        self.regressor_ = HuberRegressor(**SPECS[self.spec])
+        return clean, matrix
+
+    def fit(self, training, *, sample_weight=None):
+        clean, matrix = self._fit_design(training)
+        target = positive_measurement(training.posted_rate, "posted_rate") / 1000
+        if self.normalized:
+            target = target / positive_measurement(clean.market_index, "market_index")
+        self.regressor_ = HuberRegressor(**self.params)
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always", ConvergenceWarning)
-            self.regressor_.fit(matrix, positive_measurement(training.posted_rate, "posted_rate") / 1000)
+            if sample_weight is None:
+                self.regressor_.fit(matrix, target)
+            else:
+                self.regressor_.fit(matrix, target, sample_weight=sample_weight)
         self.iterations_ = int(self.regressor_.n_iter_)
-        self.converged_ = (self.iterations_ < SPECS[self.spec]["max_iter"] and
+        self.converged_ = (self.iterations_ < self.params["max_iter"] and
                            not any(issubclass(w.category, ConvergenceWarning) for w in caught))
         return self
 
     def predict_raw(self, loads):
-        matrix, _ = self._design(self.cleaner_.transform(loads[self.inputs]))
+        clean = self.cleaner_.transform(loads[self.inputs])
+        matrix, _ = self._design(clean)
         if self.scaler_ is not None:
             matrix = self.scaler_.transform(matrix)
-        return pd.Series(self.regressor_.predict(matrix)*1000, index=loads.index, name="predicted_rate")
+        dollars = self.regressor_.predict(matrix) * 1000
+        if self.normalized:
+            dollars *= positive_measurement(clean.market_index, "market_index").to_numpy()
+        return pd.Series(dollars, index=loads.index, name="predicted_rate")
 
     def predict(self, loads):
         return positive_predictions(self.predict_raw(loads))
 
     def details(self):
         return {"schema": self.schema, "spec": self.spec, "features": self.feature_names_,
-                "target": "posted_rate / 1000", "params": SPECS[self.spec], "scaled": self.scaler_ is not None,
+                "target": "posted_rate / market_index / 1000" if self.normalized else "posted_rate / 1000",
+                "params": self.params.copy(), "scaled": self.scaler_ is not None,
                 "converged": self.converged_, "iterations": self.iterations_}
 
 

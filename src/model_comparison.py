@@ -15,10 +15,10 @@ from .models import CONFIGS, EXTENDED_INPUTS, SEED, FreightRegressor, positive_p
 from .splitting import split_development
 
 
-def city_stress_split(training, validation, n_cities=4):
+def city_stress_split(training, validation, n_cities=4, *, seed=SEED):
     """Sample sorted training city names without replacement, independently of prices."""
     cities = sorted(set(training["pickup"]) | set(training["delivery"]))
-    held = sorted(np.random.default_rng(SEED).choice(cities, size=n_cities, replace=False).tolist())
+    held = sorted(np.random.default_rng(seed).choice(cities, size=n_cities, replace=False).tolist())
     train_mask = training["pickup"].isin(held) | training["delivery"].isin(held)
     val_mask = validation["pickup"].isin(held) | validation["delivery"].isin(held)
     reduced = training.loc[~train_mask].copy()

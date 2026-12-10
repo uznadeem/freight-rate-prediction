@@ -1,0 +1,860 @@
+{
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10"
+  },
+  "training": {
+    "n": 38477,
+    "first_date": "2025-01-01",
+    "last_date": "2025-08-31"
+  },
+  "reserved_model_development_test": {
+    "n": 9523,
+    "first_date": "2025-09-01",
+    "last_date": "2025-10-31"
+  },
+  "runs": {
+    "extended": {
+      "configuration": {
+        "family": "structured_huber",
+        "schema": "extended",
+        "params": {
+          "epsilon": 1.35,
+          "alpha": 0.1,
+          "max_iter": 6000,
+          "tol": 1e-06
+        },
+        "normalized": false,
+        "target": "posted_rate / 1000",
+        "design": "scaled structured pricing terms with distance-weighted pickup and delivery indicators",
+        "scaling": {
+          "name": "StandardScaler",
+          "with_mean": false
+        },
+        "encoding": {
+          "name": "OneHotEncoder",
+          "handle_unknown": "ignore",
+          "fields": [
+            "pickup",
+            "delivery"
+          ]
+        },
+        "required_columns": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date",
+          "pickup_lat",
+          "pickup_lon",
+          "delivery_lat",
+          "delivery_lon",
+          "market_index"
+        ]
+      },
+      "features": [
+        "d",
+        "d^2",
+        "sqrt(d)",
+        "w",
+        "d*w",
+        "m",
+        "d*m",
+        "w*m",
+        "d*w*m",
+        "m^2",
+        "d*m^2",
+        "pickup_lat/100",
+        "d*pickup_lat/100",
+        "d*m*pickup_lat/100",
+        "pickup_lon/100",
+        "d*pickup_lon/100",
+        "d*m*pickup_lon/100",
+        "delivery_lat/100",
+        "d*delivery_lat/100",
+        "d*m*delivery_lat/100",
+        "delivery_lon/100",
+        "d*delivery_lon/100",
+        "d*m*delivery_lon/100",
+        "Dry Van",
+        "Dry Van*d",
+        "Dry Van*d*w",
+        "Dry Van*d*m",
+        "Reefer",
+        "Reefer*d",
+        "Reefer*d*w",
+        "Reefer*d*m",
+        "Flatbed",
+        "Flatbed*d",
+        "Flatbed*d*w",
+        "Flatbed*d*m",
+        "weekend",
+        "d*weekend",
+        "d*pickup_Albany",
+        "d*pickup_Albuquerque",
+        "d*pickup_Amarillo",
+        "d*pickup_Atlanta",
+        "d*pickup_Austin",
+        "d*pickup_Bakersfield",
+        "d*pickup_Baltimore",
+        "d*pickup_Baton Rouge",
+        "d*pickup_Birmingham",
+        "d*pickup_Boston",
+        "d*pickup_Buffalo",
+        "d*pickup_Charleston",
+        "d*pickup_Chattanooga",
+        "d*pickup_Cincinnati",
+        "d*pickup_Columbia",
+        "d*pickup_Corpus Christi",
+        "d*pickup_Dallas",
+        "d*pickup_Dayton",
+        "d*pickup_Detroit",
+        "d*pickup_El Paso",
+        "d*pickup_Fort Wayne",
+        "d*pickup_Fresno",
+        "d*pickup_Grand Rapids",
+        "d*pickup_Green Bay",
+        "d*pickup_Greensboro",
+        "d*pickup_Harrisburg",
+        "d*pickup_Hartford",
+        "d*pickup_Houston",
+        "d*pickup_Indianapolis",
+        "d*pickup_Jacksonville",
+        "d*pickup_Kansas City",
+        "d*pickup_Las Vegas",
+        "d*pickup_Lexington",
+        "d*pickup_Little Rock",
+        "d*pickup_Los Angeles",
+        "d*pickup_Louisville",
+        "d*pickup_Lubbock",
+        "d*pickup_Madison",
+        "d*pickup_Memphis",
+        "d*pickup_Milwaukee",
+        "d*pickup_Mobile",
+        "d*pickup_Montgomery",
+        "d*pickup_Nashville",
+        "d*pickup_New Orleans",
+        "d*pickup_New York",
+        "d*pickup_Oklahoma City",
+        "d*pickup_Philadelphia",
+        "d*pickup_Phoenix",
+        "d*pickup_Providence",
+        "d*pickup_Raleigh",
+        "d*pickup_Reno",
+        "d*pickup_Richmond",
+        "d*pickup_Salt Lake City",
+        "d*pickup_San Antonio",
+        "d*pickup_San Francisco",
+        "d*pickup_Savannah",
+        "d*pickup_Shreveport",
+        "d*pickup_St. Louis",
+        "d*pickup_Syracuse",
+        "d*pickup_Tampa",
+        "d*pickup_Toledo",
+        "d*pickup_Tucson",
+        "d*pickup_Tulsa",
+        "d*pickup_Washington",
+        "d*delivery_Albany",
+        "d*delivery_Albuquerque",
+        "d*delivery_Amarillo",
+        "d*delivery_Atlanta",
+        "d*delivery_Austin",
+        "d*delivery_Bakersfield",
+        "d*delivery_Baltimore",
+        "d*delivery_Baton Rouge",
+        "d*delivery_Birmingham",
+        "d*delivery_Boston",
+        "d*delivery_Buffalo",
+        "d*delivery_Charleston",
+        "d*delivery_Chattanooga",
+        "d*delivery_Cincinnati",
+        "d*delivery_Columbia",
+        "d*delivery_Corpus Christi",
+        "d*delivery_Dallas",
+        "d*delivery_Dayton",
+        "d*delivery_Detroit",
+        "d*delivery_El Paso",
+        "d*delivery_Fort Wayne",
+        "d*delivery_Fresno",
+        "d*delivery_Grand Rapids",
+        "d*delivery_Green Bay",
+        "d*delivery_Greensboro",
+        "d*delivery_Harrisburg",
+        "d*delivery_Hartford",
+        "d*delivery_Houston",
+        "d*delivery_Indianapolis",
+        "d*delivery_Jacksonville",
+        "d*delivery_Kansas City",
+        "d*delivery_Las Vegas",
+        "d*delivery_Lexington",
+        "d*delivery_Little Rock",
+        "d*delivery_Los Angeles",
+        "d*delivery_Louisville",
+        "d*delivery_Lubbock",
+        "d*delivery_Madison",
+        "d*delivery_Memphis",
+        "d*delivery_Milwaukee",
+        "d*delivery_Mobile",
+        "d*delivery_Montgomery",
+        "d*delivery_Nashville",
+        "d*delivery_New Orleans",
+        "d*delivery_New York",
+        "d*delivery_Oklahoma City",
+        "d*delivery_Philadelphia",
+        "d*delivery_Phoenix",
+        "d*delivery_Providence",
+        "d*delivery_Raleigh",
+        "d*delivery_Reno",
+        "d*delivery_Richmond",
+        "d*delivery_Salt Lake City",
+        "d*delivery_San Antonio",
+        "d*delivery_San Francisco",
+        "d*delivery_Savannah",
+        "d*delivery_Shreveport",
+        "d*delivery_St. Louis",
+        "d*delivery_Syracuse",
+        "d*delivery_Tampa",
+        "d*delivery_Toledo",
+        "d*delivery_Tucson",
+        "d*delivery_Tulsa",
+        "d*delivery_Washington"
+      ],
+      "converged": true,
+      "iterations": 1803,
+      "fit_seconds": 70.25845670199487,
+      "prediction_seconds": 0.14116566799930297,
+      "metrics": {
+        "overall": {
+          "n": 9523,
+          "mae": 166.89986077583998,
+          "rmse": 650.9835911638611,
+          "mape_pct": 7.049274871128723,
+          "r2": 0.8180294083866962
+        },
+        "seen_route": {
+          "n": 9502,
+          "mae": 167.02554553155244,
+          "rmse": 651.6711634523641,
+          "mape_pct": 7.054494215812615,
+          "r2": 0.8176932380417531
+        },
+        "unseen_route": {
+          "n": 21,
+          "mae": 110.03050131015286,
+          "rmse": 136.05365965345968,
+          "mape_pct": 4.687645671779487,
+          "r2": 0.9908471976945061
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        },
+        "seen_city": {
+          "n": 9523,
+          "mae": 166.89986077583998,
+          "rmse": 650.9835911638611,
+          "mape_pct": 7.049274871128723,
+          "r2": 0.8180294083866962
+        }
+      },
+      "errors": {
+        "mean_signed": -144.59137549939513,
+        "median_absolute": 87.43778975911209,
+        "percentiles": {
+          "50": 87.43778975911209,
+          "75": 157.07373417704525,
+          "90": 250.28785281546163,
+          "95": 325.4947153317252,
+          "99": 1493.0235742330758,
+          "100": 16395.448184380104
+        },
+        "worst_shares": {
+          "1": {
+            "n": 96,
+            "absolute_error_share_pct": 31.29589126442551
+          },
+          "5": {
+            "n": 477,
+            "absolute_error_share_pct": 42.66551910949189
+          },
+          "10": {
+            "n": 953,
+            "absolute_error_share_pct": 51.148127886365565
+          }
+        }
+      },
+      "raw_nonfinite": 0,
+      "raw_nonpositive": 0,
+      "by_month": {
+        "2025-09": {
+          "n": 4670,
+          "mae": 175.4010101039807,
+          "rmse": 638.6057500639656,
+          "mape_pct": 7.067759193828081,
+          "r2": 0.8242550434556796
+        },
+        "2025-10": {
+          "n": 4853,
+          "mae": 158.71927817488864,
+          "rmse": 662.67642947655,
+          "mape_pct": 7.031487566985718,
+          "r2": 0.8120509916287146
+        }
+      },
+      "by_distance_miles": {
+        "up_to_300": {
+          "n": 780,
+          "mae": 35.88500790344848,
+          "rmse": 108.3936739082471,
+          "mape_pct": 7.333290456680766,
+          "r2": 0.6685706386511017
+        },
+        "over_300_up_to_700": {
+          "n": 2521,
+          "mae": 86.773772431895,
+          "rmse": 303.79232979812014,
+          "mape_pct": 7.4546567552957645,
+          "r2": 0.3483054903923112
+        },
+        "over_700_up_to_1500": {
+          "n": 3521,
+          "mae": 154.44634221009898,
+          "rmse": 580.9644871463236,
+          "mape_pct": 6.793547146834994,
+          "r2": 0.35567825768489125
+        },
+        "over_1500": {
+          "n": 2701,
+          "mae": 295.7552079900292,
+          "rmse": 982.14711327558,
+          "mape_pct": 6.922254297460643,
+          "r2": 0.3600345932161838
+        }
+      },
+      "mae_gain_over_reference": {
+        "usd": 90.0530780223772,
+        "percent": 35.046525812687854
+      }
+    },
+    "core": {
+      "configuration": {
+        "family": "structured_huber",
+        "schema": "core",
+        "params": {
+          "epsilon": 1.35,
+          "alpha": 0.1,
+          "max_iter": 6000,
+          "tol": 1e-06
+        },
+        "normalized": false,
+        "target": "posted_rate / 1000",
+        "design": "scaled structured pricing terms with distance-weighted pickup and delivery indicators",
+        "scaling": {
+          "name": "StandardScaler",
+          "with_mean": false
+        },
+        "encoding": {
+          "name": "OneHotEncoder",
+          "handle_unknown": "ignore",
+          "fields": [
+            "pickup",
+            "delivery"
+          ]
+        },
+        "required_columns": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date"
+        ]
+      },
+      "features": [
+        "d",
+        "d^2",
+        "sqrt(d)",
+        "w",
+        "d*w",
+        "Dry Van",
+        "Dry Van*d",
+        "Dry Van*d*w",
+        "Reefer",
+        "Reefer*d",
+        "Reefer*d*w",
+        "Flatbed",
+        "Flatbed*d",
+        "Flatbed*d*w",
+        "weekend",
+        "d*weekend",
+        "d*pickup_Albany",
+        "d*pickup_Albuquerque",
+        "d*pickup_Amarillo",
+        "d*pickup_Atlanta",
+        "d*pickup_Austin",
+        "d*pickup_Bakersfield",
+        "d*pickup_Baltimore",
+        "d*pickup_Baton Rouge",
+        "d*pickup_Birmingham",
+        "d*pickup_Boston",
+        "d*pickup_Buffalo",
+        "d*pickup_Charleston",
+        "d*pickup_Chattanooga",
+        "d*pickup_Cincinnati",
+        "d*pickup_Columbia",
+        "d*pickup_Corpus Christi",
+        "d*pickup_Dallas",
+        "d*pickup_Dayton",
+        "d*pickup_Detroit",
+        "d*pickup_El Paso",
+        "d*pickup_Fort Wayne",
+        "d*pickup_Fresno",
+        "d*pickup_Grand Rapids",
+        "d*pickup_Green Bay",
+        "d*pickup_Greensboro",
+        "d*pickup_Harrisburg",
+        "d*pickup_Hartford",
+        "d*pickup_Houston",
+        "d*pickup_Indianapolis",
+        "d*pickup_Jacksonville",
+        "d*pickup_Kansas City",
+        "d*pickup_Las Vegas",
+        "d*pickup_Lexington",
+        "d*pickup_Little Rock",
+        "d*pickup_Los Angeles",
+        "d*pickup_Louisville",
+        "d*pickup_Lubbock",
+        "d*pickup_Madison",
+        "d*pickup_Memphis",
+        "d*pickup_Milwaukee",
+        "d*pickup_Mobile",
+        "d*pickup_Montgomery",
+        "d*pickup_Nashville",
+        "d*pickup_New Orleans",
+        "d*pickup_New York",
+        "d*pickup_Oklahoma City",
+        "d*pickup_Philadelphia",
+        "d*pickup_Phoenix",
+        "d*pickup_Providence",
+        "d*pickup_Raleigh",
+        "d*pickup_Reno",
+        "d*pickup_Richmond",
+        "d*pickup_Salt Lake City",
+        "d*pickup_San Antonio",
+        "d*pickup_San Francisco",
+        "d*pickup_Savannah",
+        "d*pickup_Shreveport",
+        "d*pickup_St. Louis",
+        "d*pickup_Syracuse",
+        "d*pickup_Tampa",
+        "d*pickup_Toledo",
+        "d*pickup_Tucson",
+        "d*pickup_Tulsa",
+        "d*pickup_Washington",
+        "d*delivery_Albany",
+        "d*delivery_Albuquerque",
+        "d*delivery_Amarillo",
+        "d*delivery_Atlanta",
+        "d*delivery_Austin",
+        "d*delivery_Bakersfield",
+        "d*delivery_Baltimore",
+        "d*delivery_Baton Rouge",
+        "d*delivery_Birmingham",
+        "d*delivery_Boston",
+        "d*delivery_Buffalo",
+        "d*delivery_Charleston",
+        "d*delivery_Chattanooga",
+        "d*delivery_Cincinnati",
+        "d*delivery_Columbia",
+        "d*delivery_Corpus Christi",
+        "d*delivery_Dallas",
+        "d*delivery_Dayton",
+        "d*delivery_Detroit",
+        "d*delivery_El Paso",
+        "d*delivery_Fort Wayne",
+        "d*delivery_Fresno",
+        "d*delivery_Grand Rapids",
+        "d*delivery_Green Bay",
+        "d*delivery_Greensboro",
+        "d*delivery_Harrisburg",
+        "d*delivery_Hartford",
+        "d*delivery_Houston",
+        "d*delivery_Indianapolis",
+        "d*delivery_Jacksonville",
+        "d*delivery_Kansas City",
+        "d*delivery_Las Vegas",
+        "d*delivery_Lexington",
+        "d*delivery_Little Rock",
+        "d*delivery_Los Angeles",
+        "d*delivery_Louisville",
+        "d*delivery_Lubbock",
+        "d*delivery_Madison",
+        "d*delivery_Memphis",
+        "d*delivery_Milwaukee",
+        "d*delivery_Mobile",
+        "d*delivery_Montgomery",
+        "d*delivery_Nashville",
+        "d*delivery_New Orleans",
+        "d*delivery_New York",
+        "d*delivery_Oklahoma City",
+        "d*delivery_Philadelphia",
+        "d*delivery_Phoenix",
+        "d*delivery_Providence",
+        "d*delivery_Raleigh",
+        "d*delivery_Reno",
+        "d*delivery_Richmond",
+        "d*delivery_Salt Lake City",
+        "d*delivery_San Antonio",
+        "d*delivery_San Francisco",
+        "d*delivery_Savannah",
+        "d*delivery_Shreveport",
+        "d*delivery_St. Louis",
+        "d*delivery_Syracuse",
+        "d*delivery_Tampa",
+        "d*delivery_Toledo",
+        "d*delivery_Tucson",
+        "d*delivery_Tulsa",
+        "d*delivery_Washington"
+      ],
+      "converged": true,
+      "iterations": 139,
+      "fit_seconds": 3.230450517992722,
+      "prediction_seconds": 0.0692740170052275,
+      "metrics": {
+        "overall": {
+          "n": 9523,
+          "mae": 101.2146342544479,
+          "rmse": 631.5145703680014,
+          "mape_pct": 4.4728828333151744,
+          "r2": 0.8287510672197055
+        },
+        "seen_route": {
+          "n": 9502,
+          "mae": 101.33978569931853,
+          "rmse": 632.2051970073613,
+          "mape_pct": 4.478527249748971,
+          "r2": 0.828421884707808
+        },
+        "unseen_route": {
+          "n": 21,
+          "mae": 44.586585246794236,
+          "rmse": 62.51555803374872,
+          "mape_pct": 1.9189187878896767,
+          "r2": 0.9980675429512003
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        },
+        "seen_city": {
+          "n": 9523,
+          "mae": 101.2146342544479,
+          "rmse": 631.5145703680014,
+          "mape_pct": 4.4728828333151744,
+          "r2": 0.8287510672197055
+        }
+      },
+      "errors": {
+        "mean_signed": -49.08327158018872,
+        "median_absolute": 30.414326853995703,
+        "percentiles": {
+          "50": 30.414326853995703,
+          "75": 62.038470893966746,
+          "90": 112.99117623215378,
+          "95": 160.20087287023173,
+          "99": 1533.2580731465234,
+          "100": 16268.653900396686
+        },
+        "worst_shares": {
+          "1": {
+            "n": 96,
+            "absolute_error_share_pct": 51.325313951063066
+          },
+          "5": {
+            "n": 477,
+            "absolute_error_share_pct": 63.53598894018755
+          },
+          "10": {
+            "n": 953,
+            "absolute_error_share_pct": 70.03292165452052
+          }
+        }
+      },
+      "raw_nonfinite": 0,
+      "raw_nonpositive": 0,
+      "by_month": {
+        "2025-09": {
+          "n": 4670,
+          "mae": 99.41442714660148,
+          "rmse": 614.3825441591375,
+          "mape_pct": 4.086644527859933,
+          "r2": 0.8373346854177657
+        },
+        "2025-10": {
+          "n": 4853,
+          "mae": 102.94695801163783,
+          "rmse": 647.5727862916979,
+          "mape_pct": 4.844556619937054,
+          "r2": 0.8205207811314472
+        }
+      },
+      "by_distance_miles": {
+        "up_to_300": {
+          "n": 780,
+          "mae": 22.610989728546468,
+          "rmse": 105.02355077911666,
+          "mape_pct": 5.106816117605401,
+          "r2": 0.6888595312478296
+        },
+        "over_300_up_to_700": {
+          "n": 2521,
+          "mae": 56.28760887432043,
+          "rmse": 296.72240971543,
+          "mape_pct": 4.9554608618408205,
+          "r2": 0.37828528335226685
+        },
+        "over_700_up_to_1500": {
+          "n": 3521,
+          "mae": 95.13488507115858,
+          "rmse": 565.8842708524598,
+          "mape_pct": 4.234477296200364,
+          "r2": 0.38869371627264493
+        },
+        "over_1500": {
+          "n": 2701,
+          "mae": 173.772453798271,
+          "rmse": 950.4181418382369,
+          "mape_pct": 4.150179658388007,
+          "r2": 0.40071577595984975
+        }
+      },
+      "mae_gain_over_reference": {
+        "usd": 155.7383045437693,
+        "percent": 60.60966076985372
+      }
+    },
+    "rate_per_mile": {
+      "configuration": {
+        "family": "median_rate_per_mile",
+        "target": "posted_rate / distance",
+        "required_columns": [
+          "distance"
+        ]
+      },
+      "features": [
+        "distance"
+      ],
+      "fitted_dollars_per_mile": 2.1411506730351713,
+      "converged": true,
+      "fit_seconds": 0.007628553998074494,
+      "prediction_seconds": 0.0031634229962946847,
+      "metrics": {
+        "overall": {
+          "n": 9523,
+          "mae": 256.9529387982172,
+          "rmse": 684.2479113135149,
+          "mape_pct": 11.631462355075119,
+          "r2": 0.7989574036671688
+        },
+        "seen_route": {
+          "n": 9502,
+          "mae": 256.9822421008699,
+          "rmse": 684.7843901958247,
+          "mape_pct": 11.636238120474223,
+          "r2": 0.7986955044681896
+        },
+        "unseen_route": {
+          "n": 21,
+          "mae": 243.69389204557177,
+          "rmse": 368.60674895770234,
+          "mape_pct": 9.470542220678277,
+          "r2": 0.9328168765767476
+        },
+        "unseen_city": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "mape_pct": null,
+          "r2": null
+        },
+        "seen_city": {
+          "n": 9523,
+          "mae": 256.9529387982172,
+          "rmse": 684.2479113135149,
+          "mape_pct": 11.631462355075119,
+          "r2": 0.7989574036671688
+        }
+      },
+      "errors": {
+        "mean_signed": 38.275315009587075,
+        "median_absolute": 139.17987190620897,
+        "percentiles": {
+          "50": 139.17987190620897,
+          "75": 249.7553671298308,
+          "90": 526.8114472427255,
+          "95": 751.7517437689963,
+          "99": 1593.193859070781,
+          "100": 16363.302470256187
+        },
+        "worst_shares": {
+          "1": {
+            "n": 96,
+            "absolute_error_share_pct": 20.178871746592083
+          },
+          "5": {
+            "n": 477,
+            "absolute_error_share_pct": 35.41211587614391
+          },
+          "10": {
+            "n": 953,
+            "absolute_error_share_pct": 47.6734464976155
+          }
+        }
+      },
+      "raw_nonfinite": 0,
+      "raw_nonpositive": 0,
+      "by_month": {
+        "2025-09": {
+          "n": 4670,
+          "mae": 260.8320706457734,
+          "rmse": 673.3032643428515,
+          "mape_pct": 11.44772602513288,
+          "r2": 0.804638643814098
+        },
+        "2025-10": {
+          "n": 4853,
+          "mae": 253.2200837130972,
+          "rmse": 694.6170532718086,
+          "mape_pct": 11.808270239029424,
+          "r2": 0.7934962825718201
+        }
+      },
+      "by_distance_miles": {
+        "up_to_300": {
+          "n": 780,
+          "mae": 119.58313232405898,
+          "rmse": 159.29055926250325,
+          "mape_pct": 22.861920293949527,
+          "r2": 0.2842469934850944
+        },
+        "over_300_up_to_700": {
+          "n": 2521,
+          "mae": 141.28715996553836,
+          "rmse": 329.1004324648984,
+          "mape_pct": 12.229714186803752,
+          "r2": 0.23520091600412785
+        },
+        "over_700_up_to_1500": {
+          "n": 3521,
+          "mae": 185.87749173725092,
+          "rmse": 579.2385437757746,
+          "mape_pct": 8.36927779252342,
+          "r2": 0.3595009043099662
+        },
+        "over_1500": {
+          "n": 2701,
+          "mae": 497.2337705600421,
+          "rmse": 1051.1595203837192,
+          "mape_pct": 12.082481157235275,
+          "r2": 0.2669380698078816
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 74.61616856900218,
+  "optimization_report_sha256": "4c98092560def150bc1503615dba733d95f348bf6d1e13f5541cc8b343675a59",
+  "fixed_selection": {
+    "extended": {
+      "trial": "reference",
+      "development_mae": 103.88343996916835,
+      "rationale": "The blend raised MAE by at least 10% on both city holdouts. The market index's business meaning and quote-time availability are unverified.",
+      "configuration": {
+        "family": "structured_huber",
+        "schema": "extended",
+        "params": {
+          "epsilon": 1.35,
+          "alpha": 0.1,
+          "max_iter": 6000,
+          "tol": 1e-06
+        },
+        "normalized": false,
+        "target": "posted_rate / 1000",
+        "design": "scaled structured pricing terms with distance-weighted pickup and delivery indicators",
+        "scaling": {
+          "name": "StandardScaler",
+          "with_mean": false
+        },
+        "encoding": {
+          "name": "OneHotEncoder",
+          "handle_unknown": "ignore",
+          "fields": [
+            "pickup",
+            "delivery"
+          ]
+        },
+        "required_columns": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date",
+          "pickup_lat",
+          "pickup_lon",
+          "delivery_lat",
+          "delivery_lon",
+          "market_index"
+        ]
+      }
+    },
+    "core": {
+      "trial": "reference",
+      "development_mae": 106.0364277746254,
+      "rationale": "The standalone Huber led after applying the chronological and geographic improvement thresholds. Uses the six fields supplied for December. The specified lane's cities are historically present.",
+      "configuration": {
+        "family": "structured_huber",
+        "schema": "core",
+        "params": {
+          "epsilon": 1.35,
+          "alpha": 0.1,
+          "max_iter": 6000,
+          "tol": 1e-06
+        },
+        "normalized": false,
+        "target": "posted_rate / 1000",
+        "design": "scaled structured pricing terms with distance-weighted pickup and delivery indicators",
+        "scaling": {
+          "name": "StandardScaler",
+          "with_mean": false
+        },
+        "encoding": {
+          "name": "OneHotEncoder",
+          "handle_unknown": "ignore",
+          "fields": [
+            "pickup",
+            "delivery"
+          ]
+        },
+        "required_columns": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date"
+        ]
+      }
+    }
+  }
+}
