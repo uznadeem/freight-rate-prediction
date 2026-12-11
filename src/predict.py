@@ -1,4 +1,4 @@
-"""Generate Phase 09 submission predictions from the recorded model strategies."""
+"""Generate submission predictions from the approved model strategies."""
 
 from hashlib import sha256
 import json
@@ -152,6 +152,7 @@ def _fit_and_predict(strategy, training, inputs, label):
         "fit_seconds": fitted_at - start,
         "inference_seconds": inferred_at - fitted_at,
         "n_predictions": len(rates),
+        "calibration": getattr(strategy, "calibration_report_", None),
         **diagnostics,
         "components": {
             name: {
@@ -181,6 +182,8 @@ def generate_predictions(root):
     if len(training) != TRAINING_ROWS:
         raise ValueError(f"Expected {TRAINING_ROWS:,} labeled training rows.")
     training_dates = pd.to_datetime(training.date, format="%Y-%m-%d", errors="raise")
+    if not training_dates.between("2025-01-01", "2025-10-31").all():
+        raise ValueError("Final training requires labeled January–October 2025 records.")
     validation = pd.read_csv(root / VALIDATION_PATH, usecols=["load_id", *full_columns], dtype={"load_id": "string"})
     template = pd.read_csv(root / TEMPLATE_PATH, dtype={"load_id": "string"})
     december_inputs = pd.read_csv(root / DECEMBER_PATH, dtype={"date": "string"})
@@ -218,7 +221,7 @@ def generate_predictions(root):
         "versions": versions(),
     }
     # Stage the full set before replacing a previous run's files.
-    with TemporaryDirectory(dir=root, prefix=".phase09-") as staging:
+    with TemporaryDirectory(dir=root, prefix=".predictions-") as staging:
         stage = Path(staging)
         for name, output in [("validation_predictions.csv", validation_output),
                              ("december_predictions.csv", december_output)]:

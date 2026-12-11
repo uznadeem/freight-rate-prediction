@@ -32,9 +32,92 @@
           "market_index"
         ]
       },
-      "fit_seconds": 43.48318891900999,
-      "inference_seconds": 0.2424635999923339,
+      "fit_seconds": 263.07699082399995,
+      "inference_seconds": 0.15887180500067188,
       "n_predictions": 12000,
+      "calibration": {
+        "method": "distance_band_proportional_median",
+        "distance_cutoffs_miles": [
+          300,
+          700,
+          1500
+        ],
+        "minimum_group_size": 30,
+        "fallback": "global_median",
+        "history": "complete_forward_oof",
+        "mode": "per_mile",
+        "units": "usd_per_mile",
+        "global_median_adjustment": 0.03472136684819759,
+        "bands": {
+          "up to 300": 0.04508859895467088,
+          "300\u2013700": 0.03724379242608339,
+          "700\u20131500": 0.03360016094501342,
+          "over 1500": 0.032359665897435365
+        },
+        "band_equipment": {},
+        "n_oof_residuals": 38745,
+        "windows": [
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-02-28",
+            "first_residual_date": "2025-03-01",
+            "last_residual_date": "2025-04-30",
+            "n_train": 9255,
+            "n_residuals": 9855,
+            "reused": false,
+            "converged": true,
+            "iterations": 1455,
+            "fit_seconds": 18.37658227999964,
+            "prediction_seconds": 0.12297756599946297
+          },
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-04-30",
+            "first_residual_date": "2025-05-01",
+            "last_residual_date": "2025-06-30",
+            "n_train": 19110,
+            "n_residuals": 9696,
+            "reused": false,
+            "converged": true,
+            "iterations": 2210,
+            "fit_seconds": 50.772739981000996,
+            "prediction_seconds": 0.1293125929987582
+          },
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-06-30",
+            "first_residual_date": "2025-07-01",
+            "last_residual_date": "2025-08-31",
+            "n_train": 28806,
+            "n_residuals": 9671,
+            "reused": false,
+            "converged": true,
+            "iterations": 2547,
+            "fit_seconds": 85.76740384599907,
+            "prediction_seconds": 0.14589652600079717
+          },
+          {
+            "first_training_date": "2025-01-01",
+            "last_training_date": "2025-08-31",
+            "first_residual_date": "2025-09-01",
+            "last_residual_date": "2025-10-31",
+            "n_train": 38477,
+            "n_residuals": 9523,
+            "reused": false,
+            "converged": true,
+            "iterations": 1416,
+            "fit_seconds": 61.62653134500033,
+            "prediction_seconds": 0.14360717199997453
+          }
+        ],
+        "band_counts": {
+          "up to 300": 3225,
+          "300\u2013700": 9995,
+          "700\u20131500": 14506,
+          "over 1500": 11019
+        },
+        "fallback_bands": []
+      },
       "raw_nonfinite_count": 0,
       "raw_nonpositive_count": 0,
       "nonpositive_floor_adjustments": 0,
@@ -81,9 +164,10 @@
           "date"
         ]
       },
-      "fit_seconds": 4.882449855998857,
-      "inference_seconds": 0.030491519995848648,
+      "fit_seconds": 5.282807928999318,
+      "inference_seconds": 0.02970744100093725,
       "n_predictions": 31,
+      "calibration": null,
       "raw_nonfinite_count": 0,
       "raw_nonpositive_count": 0,
       "nonpositive_floor_adjustments": 0,
@@ -114,143 +198,143 @@
   "validation": {
     "overall": {
       "n": 12000,
-      "minimum": 182.68,
-      "maximum": 6856.75,
-      "mean": 2350.9712791666666,
-      "median": 2032.1599999999999,
-      "standard_deviation": 1353.4320561650932,
+      "minimum": 185.83,
+      "maximum": 6962.22,
+      "mean": 2389.2362716666667,
+      "median": 2065.0550000000003,
+      "standard_deviation": 1376.0876949901422,
       "percentiles": {
-        "1": 346.21840000000003,
-        "5": 617.1995000000001,
-        "25": 1271.875,
-        "50": 2032.1599999999999,
-        "75": 3341.4725,
-        "95": 4889.656999999998,
-        "99": 5758.955500000002
+        "1": 350.9784,
+        "5": 627.6915,
+        "25": 1293.0925000000002,
+        "50": 2065.0550000000003,
+        "75": 3395.4575,
+        "95": 4977.249999999999,
+        "99": 5849.4823000000015
       }
     },
     "by_month": {
       "2025-11": {
         "n": 5836,
-        "minimum": 189.09,
-        "maximum": 6856.75,
-        "mean": 2355.4893625771074,
-        "median": 2039.5500000000002,
-        "standard_deviation": 1362.636864128535,
+        "minimum": 192.24,
+        "maximum": 6962.22,
+        "mean": 2393.8368814256337,
+        "median": 2071.745,
+        "standard_deviation": 1385.4178093262187,
         "percentiles": {
-          "1": 348.687,
-          "5": 602.325,
-          "25": 1261.47,
-          "50": 2039.5500000000002,
-          "75": 3353.4725,
-          "95": 4920.4025,
-          "99": 5781.696
+          "1": 354.813,
+          "5": 613.3575,
+          "25": 1283.165,
+          "50": 2071.745,
+          "75": 3409.2850000000003,
+          "95": 5004.195,
+          "99": 5879.472999999997
         }
       },
       "2025-12": {
         "n": 6164,
-        "minimum": 182.68,
-        "maximum": 6755.66,
-        "mean": 2346.6936129136925,
-        "median": 2027.845,
-        "standard_deviation": 1344.6449959201218,
+        "minimum": 185.83,
+        "maximum": 6862.34,
+        "mean": 2384.8804704737186,
+        "median": 2060.045,
+        "standard_deviation": 1367.1811111984703,
         "percentiles": {
-          "1": 336.776,
-          "5": 636.104,
-          "25": 1277.605,
-          "50": 2027.845,
-          "75": 3330.635,
-          "95": 4877.610999999999,
-          "99": 5718.1125999999995
+          "1": 342.1342,
+          "5": 647.5145,
+          "25": 1299.1425,
+          "50": 2060.045,
+          "75": 3383.58,
+          "95": 4961.126499999998,
+          "99": 5808.877799999999
         }
       }
     },
     "by_equipment": {
       "Dry Van": {
         "n": 6780,
-        "minimum": 182.68,
-        "maximum": 6190.2,
-        "mean": 2237.078063421829,
-        "median": 1943.48,
-        "standard_deviation": 1283.517678785335,
+        "minimum": 185.83,
+        "maximum": 6294.39,
+        "mean": 2275.223936578171,
+        "median": 1975.625,
+        "standard_deviation": 1306.300227831794,
         "percentiles": {
-          "1": 317.5754,
-          "5": 579.9525,
-          "25": 1203.2624999999998,
-          "50": 1943.48,
-          "75": 3201.8875,
-          "95": 4662.977,
-          "99": 5395.6787
+          "1": 323.0398,
+          "5": 590.4855,
+          "25": 1223.3675,
+          "50": 1975.625,
+          "75": 3257.5225,
+          "95": 4745.968999999998,
+          "99": 5491.6989
         }
       },
       "Flatbed": {
         "n": 2169,
-        "minimum": 215.41,
-        "maximum": 6487.25,
-        "mean": 2419.1652697095433,
-        "median": 2070.11,
-        "standard_deviation": 1384.4552393640658,
+        "minimum": 218.57,
+        "maximum": 6588.68,
+        "mean": 2457.311475334255,
+        "median": 2103.93,
+        "standard_deviation": 1407.1559643548728,
         "percentiles": {
-          "1": 361.10720000000003,
-          "5": 681.5260000000001,
-          "25": 1293.44,
-          "50": 2070.11,
-          "75": 3504.8,
-          "95": 5022.723999999999,
-          "99": 5860.5416000000005
+          "1": 366.9416,
+          "5": 693.448,
+          "25": 1314.85,
+          "50": 2103.93,
+          "75": 3560.18,
+          "95": 5103.373999999999,
+          "99": 5958.944800000001
         }
       },
       "Reefer": {
         "n": 3051,
-        "minimum": 251.74,
-        "maximum": 6856.75,
-        "mean": 2555.5872205834153,
-        "median": 2211.61,
-        "standard_deviation": 1451.5803387076196,
+        "minimum": 254.89,
+        "maximum": 6962.22,
+        "mean": 2594.201370042609,
+        "median": 2243.02,
+        "standard_deviation": 1474.4307885224703,
         "percentiles": {
-          "1": 397.24,
-          "5": 663.345,
-          "25": 1423.205,
-          "50": 2211.61,
-          "75": 3658.4300000000003,
-          "95": 5325.265,
-          "99": 6200.469999999999
+          "1": 402.61,
+          "5": 673.095,
+          "25": 1445.5149999999999,
+          "50": 2243.02,
+          "75": 3713.4449999999997,
+          "95": 5412.205,
+          "99": 6297.969999999999
         }
       }
     },
     "by_city_familiarity": {
       "known": {
         "n": 10553,
-        "minimum": 189.57,
-        "maximum": 6856.75,
-        "mean": 2359.509537572254,
-        "median": 2036.22,
-        "standard_deviation": 1356.0008423872832,
+        "minimum": 192.73,
+        "maximum": 6962.22,
+        "mean": 2397.740354401592,
+        "median": 2069.21,
+        "standard_deviation": 1378.6298878112577,
         "percentiles": {
-          "1": 355.1332,
-          "5": 628.52,
-          "25": 1272.53,
-          "50": 2036.22,
-          "75": 3352.27,
-          "95": 4915.172,
-          "99": 5776.501199999996
+          "1": 360.248,
+          "5": 638.2139999999999,
+          "25": 1293.16,
+          "50": 2069.21,
+          "75": 3406.44,
+          "95": 4995.241999999999,
+          "99": 5869.158799999996
         }
       },
       "unfamiliar": {
         "n": 1447,
-        "minimum": 182.68,
-        "maximum": 6442.25,
-        "mean": 2288.701589495508,
-        "median": 1976.3,
-        "standard_deviation": 1332.8953666450097,
+        "minimum": 185.83,
+        "maximum": 6544.74,
+        "mean": 2327.2158258465793,
+        "median": 2010.06,
+        "standard_deviation": 1355.7913528975241,
         "percentiles": {
-          "1": 307.0318,
-          "5": 523.774,
-          "25": 1269.66,
-          "50": 1976.3,
-          "75": 3237.185,
-          "95": 4798.356000000001,
-          "99": 5638.818599999999
+          "1": 312.0274,
+          "5": 533.673,
+          "25": 1292.62,
+          "50": 2010.06,
+          "75": 3287.205,
+          "95": 4881.327000000001,
+          "99": 5731.3679999999995
         }
       }
     }
@@ -312,8 +396,8 @@
   "outputs": {
     "validation_predictions.csv": {
       "rows": 12000,
-      "bytes": 214110,
-      "sha256": "1f089de43aa1d8172be0220d0e464de74225e67c48f5b5c55f0e51a268066144"
+      "bytes": 214180,
+      "sha256": "aae1fb0d6e5a55668b71f9d0bf95c529582b661598f2f05b02399321209a885e"
     },
     "december_predictions.csv": {
       "rows": 31,
@@ -328,7 +412,7 @@
       "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
       "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
       "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634",
-      "results/final_model_selection.json": "48594a1cbd3333804fc729f75378f82284dbb94cb203e8f197375f4b3bbf6bd0"
+      "results/final_model_selection.json": "8c0401836e1f5ba5f8f1276270a72793034bf7ea3b94445fc506634aad964dd0"
     },
     "after": {
       "data/train-test.csv": "892980fd20bac7ac0ca4ec31d3981fca48d52dec88e4f02642ab955f1efb40fe",
@@ -336,7 +420,7 @@
       "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
       "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
       "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634",
-      "results/final_model_selection.json": "48594a1cbd3333804fc729f75378f82284dbb94cb203e8f197375f4b3bbf6bd0"
+      "results/final_model_selection.json": "8c0401836e1f5ba5f8f1276270a72793034bf7ea3b94445fc506634aad964dd0"
     }
   },
   "versions": {

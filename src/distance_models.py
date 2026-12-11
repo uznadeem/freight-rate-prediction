@@ -9,15 +9,15 @@ from scipy import sparse
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import HuberRegressor
 
-from .advanced_features import distance_bands, recency_weights
+from .advanced_features import recency_weights
+from .calibration import (
+    CORRECTIONS, MIN_GROUP_COUNT, PRIOR_COUNT, ResidualCorrection, forward_residuals, forward_windows,
+)
 from .final_models import CandidatePricing, PricingConfig
 from .pricing_models import COORDS, EQUIPMENT, SPECS, positive_measurement
 
 
 TARGETS = ("price", "rate_per_mile", "log_rate_per_mile", "log_price")
-CORRECTIONS = ("global", "distance", "distance_equipment", "per_mile")
-MIN_GROUP_COUNT = 30
-PRIOR_COUNT = 50
 BOUNDARY_WINDOW = 100
 REFERENCE_LIMIT = 6000
 
@@ -221,92 +221,3 @@ class DistanceSpecialists:
                 jumps[str(boundary)] = (self.models_[label + 1].predict_raw(at_knot) -
                                         self.models_[label].predict_raw(at_knot))
         return jumps
-
-
-def forward_windows(training):
-    """Forecast March–April, then May–June and July–August within the training fold."""
-    dates = pd.to_datetime(training.date)
-    for start, end in [("2025-03-01", "2025-05-01"), ("2025-05-01", "2025-07-01"),
-                       ("2025-07-01", "2025-09-01")]:
-        earlier = training.loc[dates < start]
-        later = training.loc[(dates >= start) & (dates < end)]
-        if len(earlier) and len(later):
-            yield start, earlier, later
-
-
-def forward_residuals(training, estimator_factory, cached=None):
-    """Use earlier-only fits or predictions cached under the exact same training indices."""
-    cached = cached or {}
-    parts, windows = [], []
-    for key, earlier, later in forward_windows(training):
-        if key in cached:
-            fit_index, predicted, converged = cached[key]
-            if not fit_index.equals(earlier.index) or not predicted.index.equals(later.index):
-                raise ValueError("Cached residual prediction has a mismatched training or prediction window.")
-            reused = True
-        else:
-            model = estimator_factory().fit(earlier)
-            predicted = model.predict_raw(later.drop(columns="posted_rate"))
-            converged = model.converged_
-            reused = False
-        if not np.isfinite(predicted).all():
-            raise ValueError("Calibration predictions must be finite.")
-        parts.append(later[["date", "distance", "equipment"]].assign(residual=later.posted_rate - predicted))
-        windows.append({"last_training_date": str(pd.to_datetime(earlier.date).max().date()),
-                        "first_residual_date": str(pd.to_datetime(later.date).min().date()),
-                        "last_residual_date": str(pd.to_datetime(later.date).max().date()),
-                        "n_train": len(earlier), "n_residuals": len(later), "reused": reused,
-                        "converged": converged})
-    if not parts:
-        raise ValueError("No earlier-only residuals are available.")
-    return pd.concat(parts), windows
-
-
-class ResidualCorrection:
-    """Calibrate median actual-minus-predicted residuals with sparse-group fallback."""
-
-    def __init__(self, mode):
-        if mode not in CORRECTIONS:
-            raise ValueError("Unsupported residual correction.")
-        self.mode = mode
-
-    def fit(self, calibration):
-        value = calibration.residual
-        if self.mode == "per_mile":
-            value = value / positive_measurement(calibration.distance, "distance")
-        self.global_ = float(value.median())
-        if not np.isfinite(self.global_):
-            raise ValueError("Calibration requires finite residuals.")
-        frame = calibration.assign(band=distance_bands(calibration.distance), value=value)
-        self.bands_ = {}
-        self.groups_ = {}
-        for band, stats in frame.groupby("band", observed=True).value.agg(["size", "median"]).iterrows():
-            count = int(stats["size"])
-            if count >= MIN_GROUP_COUNT:
-                self.bands_[band] = float(stats["median"])
-        if self.mode == "distance_equipment":
-            grouped = frame.groupby(["band", "equipment"], observed=True).value.agg(["size", "median"])
-            for (band, equipment), stats in grouped.iterrows():
-                count = int(stats["size"])
-                if count >= MIN_GROUP_COUNT:
-                    parent = self.bands_.get(band, self.global_)
-                    self.groups_[(band, equipment)] = (count * stats["median"] + PRIOR_COUNT * parent) / (count + PRIOR_COUNT)
-        return self
-
-    def predict(self, loads):
-        band = distance_bands(loads.distance).astype(object)
-        if self.mode == "global":
-            return pd.Series(self.global_, index=loads.index)
-        adjustment = band.map(self.bands_).fillna(self.global_)
-        if self.mode == "distance_equipment":
-            lookup = pd.MultiIndex.from_arrays([band, loads.equipment])
-            by_equipment = pd.Series([self.groups_.get(key, np.nan) for key in lookup], index=loads.index)
-            adjustment = by_equipment.fillna(adjustment)
-        if self.mode == "per_mile":
-            adjustment = adjustment * loads.distance
-        return adjustment
-
-    def details(self):
-        return {"mode": self.mode, "units": "usd_per_mile" if self.mode == "per_mile" else "usd",
-                "global_median_adjustment": self.global_, "bands": self.bands_,
-                "band_equipment": {f"{band} | {equipment}": value for (band, equipment), value in self.groups_.items()}}

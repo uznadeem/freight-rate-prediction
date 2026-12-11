@@ -1,0 +1,653 @@
+{
+  "selected_strategies": {
+    "full": {
+      "policy": "single",
+      "base_configuration": {
+        "geography": "extended",
+        "half_life": 30,
+        "piecewise": "none",
+        "max_iter": 6000
+      },
+      "effective_huber_parameters": {
+        "epsilon": 1.35,
+        "alpha": 0.1,
+        "max_iter": 6000,
+        "tol": 1e-06
+      },
+      "model_iterations": 952,
+      "converged": true,
+      "inference_features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "date",
+        "pickup_lat",
+        "pickup_lon",
+        "delivery_lat",
+        "delivery_lon",
+        "market_index"
+      ],
+      "correction_method": "distance_band_proportional_median",
+      "fit_seconds": 263.07699082399995,
+      "inference_seconds": 0.15887180500067188
+    },
+    "december": {
+      "policy": "single",
+      "base_configuration": {
+        "geography": "core",
+        "half_life": 60,
+        "piecewise": "none",
+        "max_iter": 6000
+      },
+      "effective_huber_parameters": {
+        "epsilon": 1.35,
+        "alpha": 0.1,
+        "max_iter": 6000,
+        "tol": 1e-06
+      },
+      "model_iterations": 159,
+      "converged": true,
+      "inference_features": [
+        "pickup",
+        "delivery",
+        "distance",
+        "equipment",
+        "weight",
+        "date"
+      ],
+      "correction_method": null,
+      "fit_seconds": 5.282807928999318,
+      "inference_seconds": 0.02970744100093725
+    }
+  },
+  "training": {
+    "n": 48000,
+    "first_date": "2025-01-01",
+    "last_date": "2025-10-31",
+    "recency_weight_reference_date": "2025-10-31"
+  },
+  "calibration": {
+    "method": "distance_band_proportional_median",
+    "distance_cutoffs_miles": [
+      300,
+      700,
+      1500
+    ],
+    "minimum_group_size": 30,
+    "fallback": "global_median",
+    "history": "complete_forward_oof",
+    "mode": "per_mile",
+    "units": "usd_per_mile",
+    "global_median_adjustment": 0.03472136684819759,
+    "bands": {
+      "up to 300": 0.04508859895467088,
+      "300\u2013700": 0.03724379242608339,
+      "700\u20131500": 0.03360016094501342,
+      "over 1500": 0.032359665897435365
+    },
+    "band_equipment": {},
+    "n_oof_residuals": 38745,
+    "windows": [
+      {
+        "first_training_date": "2025-01-01",
+        "last_training_date": "2025-02-28",
+        "first_residual_date": "2025-03-01",
+        "last_residual_date": "2025-04-30",
+        "n_train": 9255,
+        "n_residuals": 9855,
+        "reused": false,
+        "converged": true,
+        "iterations": 1455,
+        "fit_seconds": 18.37658227999964,
+        "prediction_seconds": 0.12297756599946297
+      },
+      {
+        "first_training_date": "2025-01-01",
+        "last_training_date": "2025-04-30",
+        "first_residual_date": "2025-05-01",
+        "last_residual_date": "2025-06-30",
+        "n_train": 19110,
+        "n_residuals": 9696,
+        "reused": false,
+        "converged": true,
+        "iterations": 2210,
+        "fit_seconds": 50.772739981000996,
+        "prediction_seconds": 0.1293125929987582
+      },
+      {
+        "first_training_date": "2025-01-01",
+        "last_training_date": "2025-06-30",
+        "first_residual_date": "2025-07-01",
+        "last_residual_date": "2025-08-31",
+        "n_train": 28806,
+        "n_residuals": 9671,
+        "reused": false,
+        "converged": true,
+        "iterations": 2547,
+        "fit_seconds": 85.76740384599907,
+        "prediction_seconds": 0.14589652600079717
+      },
+      {
+        "first_training_date": "2025-01-01",
+        "last_training_date": "2025-08-31",
+        "first_residual_date": "2025-09-01",
+        "last_residual_date": "2025-10-31",
+        "n_train": 38477,
+        "n_residuals": 9523,
+        "reused": false,
+        "converged": true,
+        "iterations": 1416,
+        "fit_seconds": 61.62653134500033,
+        "prediction_seconds": 0.14360717199997453
+      }
+    ],
+    "band_counts": {
+      "up to 300": 3225,
+      "300\u2013700": 9995,
+      "700\u20131500": 14506,
+      "over 1500": 11019
+    },
+    "fallback_bands": []
+  },
+  "development_benchmark": {
+    "source": "results/distance_experiment_metrics.json",
+    "strategy": "correction_per_mile",
+    "evaluation": "Earlier-only chronological development cross-validation",
+    "comparison_rtol": 1e-09,
+    "comparison_atol": 1e-08,
+    "pooled": {
+      "n": 28890,
+      "mae": 102.00785255327528,
+      "mape_pct": 4.411807903355404,
+      "median_absolute": 32.05913115246125,
+      "rmse": 628.2540277301375,
+      "r2": 0.8295733146179572
+    },
+    "folds": {
+      "may_june": {
+        "n": 9696,
+        "mae": 103.78064930742254,
+        "mape_pct": 4.3453279648651515,
+        "median_absolute": 32.56696745928207,
+        "rmse": 631.4734042546364,
+        "r2": 0.8333909021700519,
+        "converged": true,
+        "n_oof_residuals": 9855,
+        "oof_windows": [
+          {
+            "last_training_date": "2025-02-28",
+            "first_residual_date": "2025-03-01",
+            "last_residual_date": "2025-04-30",
+            "n_train": 9255,
+            "n_residuals": 9855,
+            "reused": false,
+            "converged": true
+          }
+        ]
+      },
+      "july_august": {
+        "n": 9671,
+        "mae": 100.12403213379285,
+        "mape_pct": 4.420962320868173,
+        "median_absolute": 33.857463346601435,
+        "rmse": 620.7745401917952,
+        "r2": 0.8265646729541254,
+        "converged": true,
+        "n_oof_residuals": 19551,
+        "oof_windows": [
+          {
+            "last_training_date": "2025-02-28",
+            "first_residual_date": "2025-03-01",
+            "last_residual_date": "2025-04-30",
+            "n_train": 9255,
+            "n_residuals": 9855,
+            "reused": false,
+            "converged": true
+          },
+          {
+            "last_training_date": "2025-04-30",
+            "first_residual_date": "2025-05-01",
+            "last_residual_date": "2025-06-30",
+            "n_train": 19110,
+            "n_residuals": 9696,
+            "reused": true,
+            "converged": true
+          }
+        ]
+      },
+      "september_october": {
+        "n": 9523,
+        "mae": 102.11594768596485,
+        "mape_pct": 4.470198863329732,
+        "median_absolute": 29.685506877180842,
+        "rmse": 632.5039078387429,
+        "r2": 0.8282140861145667,
+        "converged": true,
+        "n_oof_residuals": 29222,
+        "oof_windows": [
+          {
+            "last_training_date": "2025-02-28",
+            "first_residual_date": "2025-03-01",
+            "last_residual_date": "2025-04-30",
+            "n_train": 9255,
+            "n_residuals": 9855,
+            "reused": false,
+            "converged": true
+          },
+          {
+            "last_training_date": "2025-04-30",
+            "first_residual_date": "2025-05-01",
+            "last_residual_date": "2025-06-30",
+            "n_train": 19110,
+            "n_residuals": 9696,
+            "reused": true,
+            "converged": true
+          },
+          {
+            "last_training_date": "2025-06-30",
+            "first_residual_date": "2025-07-01",
+            "last_residual_date": "2025-08-31",
+            "n_train": 28806,
+            "n_residuals": 9671,
+            "reused": true,
+            "converged": true
+          }
+        ]
+      }
+    },
+    "elapsed_seconds": 116.86119765100011
+  },
+  "validation": {
+    "prediction_count": 12000,
+    "comparison": {
+      "previous_copy": "/tmp/freight_phase10.HNnOqe/phase09/validation_predictions.csv",
+      "overall": {
+        "rows": 12000,
+        "changed": 12000,
+        "unchanged": 0,
+        "increased": 12000,
+        "decreased": 0,
+        "percent_increased": 100.0,
+        "percent_decreased": 0.0,
+        "mean_signed_usd": 38.264992500000005,
+        "mean_absolute_usd": 38.264992500000005,
+        "median_usd": 32.045,
+        "min_usd": 3.15,
+        "max_usd": 107.61,
+        "percentiles_usd": {
+          "1": 5.3896,
+          "5": 10.55,
+          "25": 20.715,
+          "50": 32.045,
+          "75": 54.052499999999995,
+          "95": 83.901,
+          "99": 97.53030000000001
+        }
+      },
+      "by_distance": {
+        "up to 300": {
+          "rows": 991,
+          "changed": 991,
+          "unchanged": 0,
+          "increased": 991,
+          "decreased": 0,
+          "percent_increased": 100.0,
+          "percent_decreased": 0.0,
+          "mean_signed_usd": 9.322542885973764,
+          "mean_absolute_usd": 9.322542885973764,
+          "median_usd": 9.56,
+          "min_usd": 3.15,
+          "max_usd": 13.53,
+          "percentiles_usd": {
+            "1": 3.16,
+            "5": 3.965,
+            "25": 7.529999999999999,
+            "50": 9.56,
+            "75": 11.815000000000001,
+            "95": 13.22,
+            "99": 13.48
+          }
+        },
+        "300\u2013700": {
+          "rows": 3081,
+          "changed": 3081,
+          "unchanged": 0,
+          "increased": 3081,
+          "decreased": 0,
+          "percent_increased": 100.0,
+          "percent_decreased": 0.0,
+          "mean_signed_usd": 18.612064264849078,
+          "mean_absolute_usd": 18.612064264849078,
+          "median_usd": 18.47,
+          "min_usd": 11.18,
+          "max_usd": 26.06,
+          "percentiles_usd": {
+            "1": 11.33,
+            "5": 11.98,
+            "25": 15.08,
+            "50": 18.47,
+            "75": 22.31,
+            "95": 25.33,
+            "99": 25.922
+          }
+        },
+        "700\u20131500": {
+          "rows": 4455,
+          "changed": 4455,
+          "unchanged": 0,
+          "increased": 4455,
+          "decreased": 0,
+          "percent_increased": 100.0,
+          "percent_decreased": 0.0,
+          "mean_signed_usd": 34.5489315375982,
+          "mean_absolute_usd": 34.5489315375982,
+          "median_usd": 33.6,
+          "min_usd": 23.52,
+          "max_usd": 50.4,
+          "percentiles_usd": {
+            "1": 23.7554,
+            "5": 24.51,
+            "25": 28.06,
+            "50": 33.6,
+            "75": 40.305,
+            "95": 48.33,
+            "99": 50.05
+          }
+        },
+        "over 1500": {
+          "rows": 3473,
+          "changed": 3473,
+          "unchanged": 0,
+          "increased": 3473,
+          "decreased": 0,
+          "percent_increased": 100.0,
+          "percent_decreased": 0.0,
+          "mean_signed_usd": 68.72502447451771,
+          "mean_absolute_usd": 68.72502447451771,
+          "median_usd": 66.26,
+          "min_usd": 48.54,
+          "max_usd": 107.61,
+          "percentiles_usd": {
+            "1": 48.91,
+            "5": 50.286,
+            "25": 57.79,
+            "50": 66.26,
+            "75": 76.99,
+            "95": 95.58199999999997,
+            "99": 102.21279999999999
+          }
+        }
+      },
+      "first_five": [
+        {
+          "load_id": "TE-000001",
+          "predicted_rate": 873.9,
+          "previous_predicted_rate": 861.56,
+          "signed_adjustment": 12.34
+        },
+        {
+          "load_id": "TE-000002",
+          "predicted_rate": 5131.07,
+          "previous_predicted_rate": 5053.2,
+          "signed_adjustment": 77.87
+        },
+        {
+          "load_id": "TE-000003",
+          "predicted_rate": 5248.16,
+          "previous_predicted_rate": 5156.05,
+          "signed_adjustment": 92.11
+        },
+        {
+          "load_id": "TE-000004",
+          "predicted_rate": 4089.82,
+          "previous_predicted_rate": 4016.63,
+          "signed_adjustment": 73.19
+        },
+        {
+          "load_id": "TE-000005",
+          "predicted_rate": 1900.29,
+          "previous_predicted_rate": 1873.4,
+          "signed_adjustment": 26.89
+        }
+      ],
+      "previous_distribution": {
+        "n": 12000,
+        "minimum": 182.68,
+        "maximum": 6856.75,
+        "mean": 2350.9712791666666,
+        "median": 2032.1599999999999,
+        "standard_deviation": 1353.4320561650932,
+        "percentiles": {
+          "1": 346.21840000000003,
+          "5": 617.1995000000001,
+          "25": 1271.875,
+          "50": 2032.1599999999999,
+          "75": 3341.4725,
+          "95": 4889.656999999998,
+          "99": 5758.955500000002
+        }
+      },
+      "final_distribution": {
+        "n": 12000,
+        "minimum": 185.83,
+        "maximum": 6962.22,
+        "mean": 2389.2362716666667,
+        "median": 2065.0550000000003,
+        "standard_deviation": 1376.0876949901422,
+        "percentiles": {
+          "1": 350.9784,
+          "5": 627.6915,
+          "25": 1293.0925000000002,
+          "50": 2065.0550000000003,
+          "75": 3395.4575,
+          "95": 4977.249999999999,
+          "99": 5849.4823000000015
+        }
+      }
+    },
+    "unfamiliar_city_count": 1447,
+    "missing_market_index_count": 249
+  },
+  "december": {
+    "prediction_count": 31,
+    "byte_identical_to_phase09": true,
+    "max_abs_change_usd": 0.0,
+    "prediction_distribution": {
+      "n": 31,
+      "minimum": 827.75,
+      "maximum": 834.54,
+      "mean": 832.787741935484,
+      "median": 834.54,
+      "standard_deviation": 2.971098102285182,
+      "percentiles": {
+        "1": 827.75,
+        "5": 827.75,
+        "25": 831.145,
+        "50": 834.54,
+        "75": 834.54,
+        "95": 834.54,
+        "99": 834.54
+      }
+    },
+    "by_day_type": {
+      "weekday": {
+        "days": 23,
+        "unique_rates": [
+          834.54
+        ]
+      },
+      "weekend": {
+        "days": 8,
+        "unique_rates": [
+          827.75
+        ]
+      }
+    }
+  },
+  "prediction_safety": {
+    "full": {
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "nonpositive_floor_adjustments": 0,
+      "rounding_floor_adjustments": 0,
+      "total_floor_adjustments": 0,
+      "floor_usd": 0.01
+    },
+    "december": {
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "nonpositive_floor_adjustments": 0,
+      "rounding_floor_adjustments": 0,
+      "total_floor_adjustments": 0,
+      "floor_usd": 0.01
+    }
+  },
+  "outputs": {
+    "validation_predictions.csv": {
+      "rows": 12000,
+      "bytes": 214180,
+      "sha256": "aae1fb0d6e5a55668b71f9d0bf95c529582b661598f2f05b02399321209a885e"
+    },
+    "december_predictions.csv": {
+      "rows": 31,
+      "bytes": 1829,
+      "sha256": "86284a24ad04d1fa3445dd306d1d5a45cdc9296e41f7de8671ee405707cf61b1"
+    }
+  },
+  "determinism": {
+    "passed": true,
+    "independent_fits": 2,
+    "files": {
+      "validation_predictions.csv": {
+        "previous_sha256": "1f089de43aa1d8172be0220d0e464de74225e67c48f5b5c55f0e51a268066144",
+        "primary_sha256": "aae1fb0d6e5a55668b71f9d0bf95c529582b661598f2f05b02399321209a885e",
+        "repeat_sha256": "aae1fb0d6e5a55668b71f9d0bf95c529582b661598f2f05b02399321209a885e",
+        "repeat_byte_identical": true
+      },
+      "december_predictions.csv": {
+        "previous_sha256": "86284a24ad04d1fa3445dd306d1d5a45cdc9296e41f7de8671ee405707cf61b1",
+        "primary_sha256": "86284a24ad04d1fa3445dd306d1d5a45cdc9296e41f7de8671ee405707cf61b1",
+        "repeat_sha256": "86284a24ad04d1fa3445dd306d1d5a45cdc9296e41f7de8671ee405707cf61b1",
+        "repeat_byte_identical": true
+      }
+    },
+    "calibration_values_identical": true,
+    "repeat_fit_seconds": {
+      "full": 266.83100303799984,
+      "december": 5.176575719000539
+    }
+  },
+  "official_scorer": {
+    "command": [
+      ".venv/bin/python",
+      "score.py",
+      "--predictions",
+      "validation_predictions.csv",
+      "--december-predictions",
+      "december_predictions.csv"
+    ],
+    "working_directory": "/home/dev/Projects/test_project/freight-rate",
+    "exit_code": 0,
+    "stdout": "Validated 12,000 final predictions.\nValidated 31 fixed December predictions.\nCreated chart: scorer_results/candidate_december.png\nFinal validation metrics are calculated by Spotter after submission.\n",
+    "stderr": "",
+    "elapsed_seconds": 7.474337825000475,
+    "passed": true,
+    "checks": {
+      "validation_exact_columns_and_order": true,
+      "validation_exact_template_row_order": true,
+      "validation_complete_unique_ids": true,
+      "validation_positive_finite_to_cents": true,
+      "december_exact_columns_and_order": true,
+      "december_complete_dates": true,
+      "december_inputs_preserved": true,
+      "december_positive_finite_to_cents": true,
+      "december_plot_written_and_matches_csv": true
+    },
+    "transcript": "scorer_results/score_output.txt",
+    "accuracy_metrics_available": false,
+    "chart": {
+      "file": "scorer_results/candidate_december.png",
+      "sha256": "af8d34b11e57cd0a8a6ade1170c33cf18c9457e7da76b9b01755fa552402591d",
+      "plotted_days": 31,
+      "first_date": "2025-12-01",
+      "last_date": "2025-12-31",
+      "title": "Candidate: December 2025 Predicted Load Rate",
+      "y_label": "Predicted rate ($)",
+      "all_plotted_rates_match_csv": true,
+      "replotted_png_byte_identical": true,
+      "visually_inspected": true,
+      "automatic_x_axis_ticks": [
+        "2025-12-01",
+        "2025-12-05",
+        "2025-12-09",
+        "2025-12-13",
+        "2025-12-17",
+        "2025-12-21",
+        "2025-12-25",
+        "2025-12-29",
+        "2026-01-01"
+      ]
+    }
+  },
+  "tests": {
+    "command": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "passed": 131,
+    "elapsed_seconds": 206.65
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "integrity": {
+    "head": "a47f847165ca9bb9552ce75308509a5817e5fb94",
+    "initial_status": "",
+    "protected_sha256_unchanged": true,
+    "protected_sha256": {
+      "data/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
+      "data/train-test.csv": "892980fd20bac7ac0ca4ec31d3981fca48d52dec88e4f02642ab955f1efb40fe",
+      "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
+      "data/validation.csv": "f6cdc7c367b397b90b319fc7ad30fd0e1893fd6a714816dda54c303b0fe71151",
+      "docs/assessment-instructions.md": "1cc7e17fd82cb4b59937a45dc1cbc4baf07f6a7f8124068d8d88290bfd5d62bb",
+      "docs/freight-rate-ml-assessment-1-.pdf": "dff42fcc5715c5dc52fc5410453f61539a1347f679f9d311f1443dd7c8e292b2",
+      "notebooks/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "notebooks/01_exploratory_data_analysis.ipynb": "0badd101d2c5b6531a228b16c7b9811d40bf3b063fc9cc41f8833a3694601e8c",
+      "notebooks/02_pricing_error_analysis.ipynb": "df948213c9867c3b7ac7ef9cc2a9b8c4807feafffdd2c9dbd5141fe0bd5c369d",
+      "notebooks/03_generalization_analysis.ipynb": "5264b2d078d6b90e6164c0a894141fec7d846b2cd256f1bd64925ef2cdaeedaa",
+      "notebooks/04_distance_optimization.ipynb": "8b1affc1d76648d328737f5d9a3d955143c3e065519a271b294fdcd6897fc2ae",
+      "requirements.txt": "011a9956fc030d9d725feafe5ac1051d3ebf26477b27d120c0cd3968b9f8c424",
+      "results/advanced_experiment_metrics.json": "4b5098dcc39f3e59011595df813c9bef6dacfd6ebe32ae476677211c5b3d8afd",
+      "results/baseline_metrics.json": "8a7c7f19592da06ce95c35a1013ac6f24db41430b6510338e51586b1b1b783ec",
+      "results/distance_experiment_metrics.json": "3dae658d8b4f2e92cb4c71203d51e73a3d52693bd25be9d72f2d54d49f9eb5f8",
+      "results/distance_model_recommendation.json": "202d482137f78980ec0e196deea870a0cef65ed1341c8fd354047efc760c3eda",
+      "results/final_evaluation_metrics.json": "b91c0a0e672cb1080652af3ed7efcbcf667707faa001f2f2d91548a57e04b7c3",
+      "results/model_comparison_metrics.json": "c286307b210458e38b6b26ffead754ca70c92bec8ea5fea69898fb5ef8bf724d",
+      "results/model_improvement_metrics.json": "e9f332949e986cda3db668ccdb0ed7b4945ade1dc426853d98c0245e8eedc66e",
+      "results/optimization_metrics.json": "4c98092560def150bc1503615dba733d95f348bf6d1e13f5541cc8b343675a59",
+      "results/pricing_experiment_metrics.json": "569aef099c1b9dbefbdfd5140ab3021595434f54af453b94ff43ccd1c450e426",
+      "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634"
+    },
+    "research_archive": "/tmp/freight_accuracy_research",
+    "research_directory_in_repository": false
+  },
+  "limitations": [
+    "The 28,890 scored records are reused chronological development folds.",
+    "The supplied scorer has no November\u2013December labels and reports no prediction accuracy.",
+    "The quote-time availability and business meaning of market_index are unverified.",
+    "December varies only by weekday versus weekend under the approved core model."
+  ]
+}

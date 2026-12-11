@@ -9,6 +9,7 @@ import pandas as pd
 
 from .advanced_features import ExperimentalPricing, recency_weights
 from .baseline import CORE_INPUTS
+from .calibration import PROPORTIONAL_CALIBRATION, ResidualCorrection, forward_residuals
 from .models import positive_predictions
 from .pricing_models import COORDS, EQUIPMENT, SPECS
 
@@ -115,7 +116,7 @@ def routing_branches(context, policy):
 class PredictionStrategy:
     """Refit the recorded components and return positive prices in original row order."""
 
-    def __init__(self, policy, components):
+    def __init__(self, policy, components, *, calibration=None):
         if policy not in POLICIES:
             raise ValueError(f"Unknown routing policy {policy!r}.")
         expected = {"primary"} if policy == "single" else {"primary", "geographic", "core"}
@@ -127,8 +128,12 @@ class PredictionStrategy:
             or components["core"].geography != "core"
         ):
             raise ValueError("Routing requires extended, market-free geographic, and core components.")
+        if calibration is not None and (calibration != PROPORTIONAL_CALIBRATION or policy != "single"
+                                        or components["primary"].geography != "extended"):
+            raise ValueError("The approved proportional calibration requires a single extended model.")
         self.policy = policy
         self.components = dict(components)
+        self.calibration = calibration
 
     def fit(self, training):
         models = {}
@@ -137,6 +142,23 @@ class PredictionStrategy:
             if not model.converged_:
                 raise RuntimeError(f"Huber did not converge for the '{branch}' component.")
             models[branch] = model
+        if self.calibration is not None:
+            config = self.components["primary"]
+            labeled = training[[*config.required_columns, "posted_rate"]]
+            residuals, windows = forward_residuals(labeled, lambda: CandidatePricing(config),
+                                                   include_final_period=True)
+            if not all(window["converged"] for window in windows):
+                raise RuntimeError("Huber did not converge in an earlier-only calibration window.")
+            correction = ResidualCorrection("per_mile").fit(residuals)
+            self.correction_ = correction
+            self.calibration_report_ = {
+                **self.calibration,
+                **correction.details(),
+                "n_oof_residuals": len(residuals),
+                "windows": windows,
+                "band_counts": correction.band_counts_,
+                "fallback_bands": [band for band in correction.band_counts_ if band not in correction.bands_],
+            }
         self.models_ = models
         self.known_cities_ = set(training.pickup) | set(training.delivery)
         return self
@@ -156,7 +178,10 @@ class PredictionStrategy:
             positions = np.flatnonzero(branch == name)
             if len(positions):
                 prices[positions] = model.predict_raw(loads.iloc[positions]).to_numpy()
-        return pd.Series(prices, index=loads.index, name="predicted_rate")
+        raw = pd.Series(prices, index=loads.index, name="predicted_rate")
+        if self.calibration is not None:
+            raw = raw.add(self.correction_.predict(loads)).rename("predicted_rate")
+        return raw
 
     def predict(self, loads):
         return positive_predictions(self.predict_raw(loads))
@@ -171,4 +196,5 @@ def load_strategy(path, scenario):
         raise ValueError("The artifact does not match the installed pricing specification.")
     strategy = document["strategies"][scenario]
     return PredictionStrategy(strategy["policy"],
-                              {key: PricingConfig(**value) for key, value in strategy["components"].items()})
+                              {key: PricingConfig(**value) for key, value in strategy["components"].items()},
+                              calibration=strategy.get("calibration"))

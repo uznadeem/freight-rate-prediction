@@ -9,6 +9,7 @@ import pytest
 from pandas.testing import assert_frame_equal, assert_series_equal
 
 from src import predict
+from src.calibration import PROPORTIONAL_CALIBRATION
 from src.final_models import load_strategy
 
 
@@ -27,11 +28,15 @@ def test_recorded_configs_have_the_expected_primary_models():
     full = load_strategy(path, "full")
     december = load_strategy(path, "december")
     assert full.policy == december.policy == "single"
+    assert full.calibration == PROPORTIONAL_CALIBRATION
+    assert december.calibration is None
+    assert december.components["primary"].required_columns == predict.DECEMBER_COLUMNS[:-1]
     for strategy, schema, half_life in [(full, "extended", 30), (december, "core", 60)]:
         component = strategy.components["primary"]
         assert (component.geography, component.half_life, component.piecewise, component.max_iter) == (
             schema, half_life, "none", 6000,
         )
+        assert {"load_id", "quote_signal", "posted_rate"}.isdisjoint(component.required_columns)
 
 
 def test_validation_aligns_rates_by_id_and_preserves_template_order(expected_ids):
@@ -143,6 +148,8 @@ def _write_synthetic_inputs(root, ids):
     })
     train.to_csv(root / predict.TRAINING_PATH, index=False)
     validation = train.iloc[70:73].drop(columns="posted_rate").assign(load_id=ids)
+    validation = validation.assign(pickup=["Unseen city", "A", "A"], market_index=[np.nan, 1.2, np.nan],
+                                   quote_signal=99_999.0)
     validation.to_csv(root / predict.VALIDATION_PATH, index=False)
     pd.DataFrame({"load_id": ids[::-1], "predicted_rate": np.nan}).to_csv(root / predict.TEMPLATE_PATH, index=False)
     december_inputs().to_csv(root / predict.DECEMBER_PATH, index=False)
@@ -159,6 +166,9 @@ def test_reproducible_csv_outputs_and_report(tmp_path, monkeypatch, expected_ids
     assert first["december"] == second["december"]
     assert second["training"]["n"] == 90
     assert second["training"]["recency_weight_reference_date"] == "2025-04-02"
+    assert second["strategies"]["full"]["calibration"]["n_oof_residuals"] == 33
+    assert second["strategies"]["december"]["calibration"] is None
+    assert second["strategies"]["full"]["components"]["primary"]["market_index_median"] == 1.0
     assert second["protected_input_sha256"]["before"] == second["protected_input_sha256"]["after"]
     assert json.loads((tmp_path / "results/prediction_summary.json").read_text()) == second
     for name, expected_columns in [("validation_predictions.csv", predict.VALIDATION_COLUMNS),
@@ -177,3 +187,5 @@ def test_reproducible_csv_outputs_and_report(tmp_path, monkeypatch, expected_ids
         component = second["strategies"][name]["components"]["primary"]
         assert component["converged"] and component["huber_parameters"]["max_iter"] == 6000
         assert component["scaling"]["with_mean"] is False
+        assert second["strategies"][name]["raw_nonpositive_count"] == 0
+        assert second["strategies"][name]["raw_nonfinite_count"] == 0
