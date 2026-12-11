@@ -148,14 +148,18 @@ class PredictionStrategy:
             return pd.Series("primary", index=loads.index, name="branch")
         return routing_branches(inference_context(loads, self.known_cities_), self.policy)
 
-    def predict(self, loads):
+    def predict_raw(self, loads):
+        """Return model estimates before applying the positive price floor."""
         branch = self.branches(loads).to_numpy()
         prices = np.empty(len(loads), dtype=float)
         for name, model in self.models_.items():
             positions = np.flatnonzero(branch == name)
             if len(positions):
                 prices[positions] = model.predict_raw(loads.iloc[positions]).to_numpy()
-        return positive_predictions(pd.Series(prices, index=loads.index, name="predicted_rate"))
+        return pd.Series(prices, index=loads.index, name="predicted_rate")
+
+    def predict(self, loads):
+        return positive_predictions(self.predict_raw(loads))
 
 
 def load_strategy(path, scenario):

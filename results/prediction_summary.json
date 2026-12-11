@@ -1,0 +1,350 @@
+{
+  "model_selection": "results/final_model_selection.json",
+  "training": {
+    "n": 48000,
+    "first_date": "2025-01-01",
+    "last_date": "2025-10-31",
+    "recency_weight_reference_date": "2025-10-31"
+  },
+  "strategies": {
+    "full": {
+      "policy": "single",
+      "configurations": {
+        "primary": {
+          "geography": "extended",
+          "half_life": 30,
+          "piecewise": "none",
+          "max_iter": 6000
+        }
+      },
+      "required_columns_by_component": {
+        "primary": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date",
+          "pickup_lat",
+          "pickup_lon",
+          "delivery_lat",
+          "delivery_lon",
+          "market_index"
+        ]
+      },
+      "fit_seconds": 43.48318891900999,
+      "inference_seconds": 0.2424635999923339,
+      "n_predictions": 12000,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "nonpositive_floor_adjustments": 0,
+      "rounding_floor_adjustments": 0,
+      "total_floor_adjustments": 0,
+      "floor_usd": 0.01,
+      "components": {
+        "primary": {
+          "huber_parameters": {
+            "epsilon": 1.35,
+            "alpha": 0.1,
+            "max_iter": 6000,
+            "tol": 1e-06
+          },
+          "converged": true,
+          "iterations": 952,
+          "scaling": {
+            "copy": true,
+            "with_mean": false,
+            "with_std": true
+          },
+          "weight_median_lb": 31493.5,
+          "market_index_median": 1.0558
+        }
+      }
+    },
+    "december": {
+      "policy": "single",
+      "configurations": {
+        "primary": {
+          "geography": "core",
+          "half_life": 60,
+          "piecewise": "none",
+          "max_iter": 6000
+        }
+      },
+      "required_columns_by_component": {
+        "primary": [
+          "pickup",
+          "delivery",
+          "distance",
+          "equipment",
+          "weight",
+          "date"
+        ]
+      },
+      "fit_seconds": 4.882449855998857,
+      "inference_seconds": 0.030491519995848648,
+      "n_predictions": 31,
+      "raw_nonfinite_count": 0,
+      "raw_nonpositive_count": 0,
+      "nonpositive_floor_adjustments": 0,
+      "rounding_floor_adjustments": 0,
+      "total_floor_adjustments": 0,
+      "floor_usd": 0.01,
+      "components": {
+        "primary": {
+          "huber_parameters": {
+            "epsilon": 1.35,
+            "alpha": 0.1,
+            "max_iter": 6000,
+            "tol": 1e-06
+          },
+          "converged": true,
+          "iterations": 159,
+          "scaling": {
+            "copy": true,
+            "with_mean": false,
+            "with_std": true
+          },
+          "weight_median_lb": 31493.5,
+          "market_index_median": null
+        }
+      }
+    }
+  },
+  "validation": {
+    "overall": {
+      "n": 12000,
+      "minimum": 182.68,
+      "maximum": 6856.75,
+      "mean": 2350.9712791666666,
+      "median": 2032.1599999999999,
+      "standard_deviation": 1353.4320561650932,
+      "percentiles": {
+        "1": 346.21840000000003,
+        "5": 617.1995000000001,
+        "25": 1271.875,
+        "50": 2032.1599999999999,
+        "75": 3341.4725,
+        "95": 4889.656999999998,
+        "99": 5758.955500000002
+      }
+    },
+    "by_month": {
+      "2025-11": {
+        "n": 5836,
+        "minimum": 189.09,
+        "maximum": 6856.75,
+        "mean": 2355.4893625771074,
+        "median": 2039.5500000000002,
+        "standard_deviation": 1362.636864128535,
+        "percentiles": {
+          "1": 348.687,
+          "5": 602.325,
+          "25": 1261.47,
+          "50": 2039.5500000000002,
+          "75": 3353.4725,
+          "95": 4920.4025,
+          "99": 5781.696
+        }
+      },
+      "2025-12": {
+        "n": 6164,
+        "minimum": 182.68,
+        "maximum": 6755.66,
+        "mean": 2346.6936129136925,
+        "median": 2027.845,
+        "standard_deviation": 1344.6449959201218,
+        "percentiles": {
+          "1": 336.776,
+          "5": 636.104,
+          "25": 1277.605,
+          "50": 2027.845,
+          "75": 3330.635,
+          "95": 4877.610999999999,
+          "99": 5718.1125999999995
+        }
+      }
+    },
+    "by_equipment": {
+      "Dry Van": {
+        "n": 6780,
+        "minimum": 182.68,
+        "maximum": 6190.2,
+        "mean": 2237.078063421829,
+        "median": 1943.48,
+        "standard_deviation": 1283.517678785335,
+        "percentiles": {
+          "1": 317.5754,
+          "5": 579.9525,
+          "25": 1203.2624999999998,
+          "50": 1943.48,
+          "75": 3201.8875,
+          "95": 4662.977,
+          "99": 5395.6787
+        }
+      },
+      "Flatbed": {
+        "n": 2169,
+        "minimum": 215.41,
+        "maximum": 6487.25,
+        "mean": 2419.1652697095433,
+        "median": 2070.11,
+        "standard_deviation": 1384.4552393640658,
+        "percentiles": {
+          "1": 361.10720000000003,
+          "5": 681.5260000000001,
+          "25": 1293.44,
+          "50": 2070.11,
+          "75": 3504.8,
+          "95": 5022.723999999999,
+          "99": 5860.5416000000005
+        }
+      },
+      "Reefer": {
+        "n": 3051,
+        "minimum": 251.74,
+        "maximum": 6856.75,
+        "mean": 2555.5872205834153,
+        "median": 2211.61,
+        "standard_deviation": 1451.5803387076196,
+        "percentiles": {
+          "1": 397.24,
+          "5": 663.345,
+          "25": 1423.205,
+          "50": 2211.61,
+          "75": 3658.4300000000003,
+          "95": 5325.265,
+          "99": 6200.469999999999
+        }
+      }
+    },
+    "by_city_familiarity": {
+      "known": {
+        "n": 10553,
+        "minimum": 189.57,
+        "maximum": 6856.75,
+        "mean": 2359.509537572254,
+        "median": 2036.22,
+        "standard_deviation": 1356.0008423872832,
+        "percentiles": {
+          "1": 355.1332,
+          "5": 628.52,
+          "25": 1272.53,
+          "50": 2036.22,
+          "75": 3352.27,
+          "95": 4915.172,
+          "99": 5776.501199999996
+        }
+      },
+      "unfamiliar": {
+        "n": 1447,
+        "minimum": 182.68,
+        "maximum": 6442.25,
+        "mean": 2288.701589495508,
+        "median": 1976.3,
+        "standard_deviation": 1332.8953666450097,
+        "percentiles": {
+          "1": 307.0318,
+          "5": 523.774,
+          "25": 1269.66,
+          "50": 1976.3,
+          "75": 3237.185,
+          "95": 4798.356000000001,
+          "99": 5638.818599999999
+        }
+      }
+    }
+  },
+  "december": {
+    "overall": {
+      "n": 31,
+      "minimum": 827.75,
+      "maximum": 834.54,
+      "mean": 832.787741935484,
+      "median": 834.54,
+      "standard_deviation": 2.971098102285182,
+      "percentiles": {
+        "1": 827.75,
+        "5": 827.75,
+        "25": 831.145,
+        "50": 834.54,
+        "75": 834.54,
+        "95": 834.54,
+        "99": 834.54
+      }
+    },
+    "minimum_dates": [
+      "2025-12-06",
+      "2025-12-07",
+      "2025-12-13",
+      "2025-12-14",
+      "2025-12-20",
+      "2025-12-21",
+      "2025-12-27",
+      "2025-12-28"
+    ],
+    "maximum_dates": [
+      "2025-12-01",
+      "2025-12-02",
+      "2025-12-03",
+      "2025-12-04",
+      "2025-12-05",
+      "2025-12-08",
+      "2025-12-09",
+      "2025-12-10",
+      "2025-12-11",
+      "2025-12-12",
+      "2025-12-15",
+      "2025-12-16",
+      "2025-12-17",
+      "2025-12-18",
+      "2025-12-19",
+      "2025-12-22",
+      "2025-12-23",
+      "2025-12-24",
+      "2025-12-25",
+      "2025-12-26",
+      "2025-12-29",
+      "2025-12-30",
+      "2025-12-31"
+    ]
+  },
+  "outputs": {
+    "validation_predictions.csv": {
+      "rows": 12000,
+      "bytes": 214110,
+      "sha256": "1f089de43aa1d8172be0220d0e464de74225e67c48f5b5c55f0e51a268066144"
+    },
+    "december_predictions.csv": {
+      "rows": 31,
+      "bytes": 1829,
+      "sha256": "86284a24ad04d1fa3445dd306d1d5a45cdc9296e41f7de8671ee405707cf61b1"
+    }
+  },
+  "protected_input_sha256": {
+    "before": {
+      "data/train-test.csv": "892980fd20bac7ac0ca4ec31d3981fca48d52dec88e4f02642ab955f1efb40fe",
+      "data/validation.csv": "f6cdc7c367b397b90b319fc7ad30fd0e1893fd6a714816dda54c303b0fe71151",
+      "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
+      "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
+      "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634",
+      "results/final_model_selection.json": "48594a1cbd3333804fc729f75378f82284dbb94cb203e8f197375f4b3bbf6bd0"
+    },
+    "after": {
+      "data/train-test.csv": "892980fd20bac7ac0ca4ec31d3981fca48d52dec88e4f02642ab955f1efb40fe",
+      "data/validation.csv": "f6cdc7c367b397b90b319fc7ad30fd0e1893fd6a714816dda54c303b0fe71151",
+      "data/validation-predictions-template.csv": "79de15adabcf807b8636b9b47ebe964d451fbcb343056c44a2c4b54a219891c6",
+      "data/december-chart-inputs.csv": "d4a0cba969e315eae3c967268914960547dc6589568e07bf6182551bdc267e6e",
+      "score.py": "f73af4f34acf0c43cdd6e2cd6b2c0ec8b9da4420fd6fdcd69bd86e14d4868634",
+      "results/final_model_selection.json": "48594a1cbd3333804fc729f75378f82284dbb94cb203e8f197375f4b3bbf6bd0"
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10"
+  }
+}
