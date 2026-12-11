@@ -1,0 +1,68 @@
+{
+  "evaluation_protocol": "All three windows are development cross-validation. Prior development used their outcomes, including September\u2013October. No untouched labeled test set remains.",
+  "criteria": {
+    "minimum_pooled_mae_gain_usd": 1.0,
+    "minimum_full_long_haul_mae_gain_usd": 2.0,
+    "maximum_short_band_mae_loss_usd": 3.0,
+    "maximum_fold_mae_loss_usd": 10.0,
+    "maximum_holdout_mae_loss_usd_floor": 5.0,
+    "maximum_holdout_mae_loss_fraction": 0.1,
+    "maximum_december_dry_van_300_700_mae_loss_usd": 2.0,
+    "maximum_specialist_boundary_p95_absolute_jump_usd": 100.0,
+    "near_tie_simplicity_margin_usd": 1.0
+  },
+  "huber_parameters": {
+    "epsilon": 1.35,
+    "alpha": 0.1,
+    "max_iter": 6000,
+    "tol": 1e-06
+  },
+  "alternate_target_alpha": "0.1 times the training IQR of posted_rate / 1000 divided by the target IQR. Use 0.1 for a near-constant target.",
+  "full": {
+    "selected": "correction_per_mile",
+    "reference": "extended_reference",
+    "change_recommended": true,
+    "configuration": {
+      "geography": "extended",
+      "half_life": 30,
+      "target": "price",
+      "power": 0.0,
+      "design": "original",
+      "boundaries": [],
+      "correction": "per_mile"
+    },
+    "rationale": "Meets the pooled, fold, distance or December subgroup, convergence, and city-holdout criteria.",
+    "qualified": [
+      "correction_per_mile",
+      "correction_distance"
+    ],
+    "pooled_mae": 102.00785255327528,
+    "pooled_mae_improvement_usd": 9.612248782352253,
+    "holdout_mae": {
+      "42": 133.52412283472518,
+      "1729": 91.74853037148908
+    }
+  },
+  "december": {
+    "selected": "core_reference",
+    "reference": "core_reference",
+    "change_recommended": false,
+    "configuration": {
+      "geography": "core",
+      "half_life": 60,
+      "target": "price",
+      "power": 0.0,
+      "design": "original",
+      "boundaries": [],
+      "correction": null
+    },
+    "rationale": "The recorded strategy leads among candidates meeting the practical replacement criteria.",
+    "qualified": [],
+    "pooled_mae": 128.9390554120546,
+    "pooled_mae_improvement_usd": 0.0,
+    "holdout_mae": {
+      "42": 308.970848075149,
+      "1729": 184.28368900608723
+    }
+  }
+}
